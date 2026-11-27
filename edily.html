@@ -670,7 +670,12 @@
   <script>
   (function () {
     var nav      = document.getElementById('sidebar-nav');
-    setTimeout(function () { nav.style.opacity = '1'; }, 300);
+    // Same delay as .hero__title, but wait until the page-entry slide has cleared the
+  // body transform — while body is transformed, the fixed nav is positioned off-screen.
+  setTimeout(function reveal() {
+    if (getComputedStyle(document.body).transform !== 'none') { requestAnimationFrame(reveal); return; }
+    nav.classList.add('is-in');
+  }, 450);
     var links    = Array.from(nav.querySelectorAll('a'));
     var nodes    = links.map(function (a) { return a.querySelector('.sidebar-node'); });
     var trackEl  = document.getElementById('sidebar-track');
