@@ -1619,15 +1619,20 @@
       if (!href || href.charAt(0) === '#') return;
       if (/^(https?:)?\/\/|^mailto:|^tel:/.test(href)) return;
       if (a.hasAttribute('download') || a.target === '_blank') return;
-      var hashMatch = href.match(/^\.\/index\.html#(.+)$/);
-      if (hashMatch) {
-        var target = document.getElementById(hashMatch[1]);
+      // Same-page hash links (./index.html#x, /#x, /index.html#x — Netlify rewrites
+      // them to /#x) → smooth scroll. Never fade out for these: the browser won't
+      // reload on a hash change, so the page would stay blank.
+      var url = new URL(a.href, location.href);
+      var samePage = url.hash && url.origin === location.origin &&
+        url.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
+      if (samePage) {
+        e.preventDefault();
+        var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (target) {
-          e.preventDefault();
           var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
           window.scrollTo({ top: top, behavior: 'smooth' });
-          return;
         }
+        return;
       }
       e.preventDefault();
       document.body.style.transition = 'opacity 250ms ' + EO;
