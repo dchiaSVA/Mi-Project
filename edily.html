@@ -190,6 +190,8 @@
       .ed-quant-sections { gap: 40px; }
       .ed-spine__content { gap: 32px; }
     }
+    .ed-outcome-band { background: #f7f4ed; width: 100vw; margin-left: calc(-50vw + 50%); padding: 100px 40px; margin-bottom: 100px; }
+    @media (max-width: 809px) { .ed-outcome-band { padding: 64px 20px; } }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -493,7 +495,7 @@
     </section>
 
     <!-- Outcome -->
-    <section class="synthesis" id="outcome" style="margin-bottom: 200px;">
+    <section class="synthesis ed-outcome-band" id="outcome">
       <div class="ed-outcome">
 
         <h2 class="ed-outcome__heading">Outcome</h2>

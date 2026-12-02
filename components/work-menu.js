@@ -1,17 +1,13 @@
 /* ── Work dropdown (top nav) ──
-   Turns the nav's "Work" link into link + chevron toggle + case study panel.
+   Turns the nav's "Work" link into link + chevron toggle + a simple list of case studies.
    "Work" still goes to the home page's Featured Work section.
    Opens on hover (pointer devices), on chevron click/tap, and by keyboard. */
 
 (function () {
-  var GROUPS = [
-    { label: 'PRACTICE', items: [
-      { slug: 'greenthumb', href: './greenthumb.html', title: 'GreenThumb: Scaling Belonging Across NYC Gardens', type: 'Service Design Case Study', accent: '#2d6a4f' },
-      { slug: 'edily',      href: './edily.html',      title: 'Edily Gamification',                                type: 'Product Design',            accent: '#1145C0' }
-    ]},
-    { label: 'EXPLORATION', items: [
-      { slug: 'cooking',    href: './cooking.html',    title: 'Reframing Healthy Cooking Habits',                  type: 'Speculative Design',        accent: '#c1622f' }
-    ]}
+  var ITEMS = [
+    { slug: 'greenthumb', href: './greenthumb.html', title: 'GreenThumb Case Study' },
+    { slug: 'edily',      href: './edily.html',      title: 'Edily Gamification Case Study' },
+    { slug: 'cooking',    href: './cooking.html',    title: 'Reframing Healthy Cooking Habits Case Study' }
   ];
 
   var links = document.querySelector('.site-header__links');
@@ -24,25 +20,9 @@
   // Netlify serves /greenthumb, locally it's /greenthumb.html
   var current = location.pathname.split('/').pop().replace(/\.html$/, '');
 
-  var panelHTML = GROUPS.map(function (g) {
-    var items = g.items.map(function (it) {
-      var cur = it.slug === current ? ' aria-current="page"' : '';
-      return (
-        '<li><a class="work-menu__item" href="' + it.href + '"' + cur + ' style="--accent:' + it.accent + '">' +
-          '<span class="work-menu__bar" aria-hidden="true"></span>' +
-          '<span class="work-menu__text">' +
-            '<span class="work-menu__title">' + it.title + '</span>' +
-            '<span class="work-menu__type">' + it.type + '</span>' +
-          '</span>' +
-        '</a></li>'
-      );
-    }).join('');
-    return (
-      '<div class="work-menu__group">' +
-        '<p class="work-menu__label">' + g.label + '</p>' +
-        '<ul class="work-menu__list">' + items + '</ul>' +
-      '</div>'
-    );
+  var listHTML = ITEMS.map(function (it) {
+    var cur = it.slug === current ? ' aria-current="page"' : '';
+    return '<li><a class="work-menu__item" href="' + it.href + '"' + cur + '>' + it.title + '</a></li>';
   }).join('');
 
   var menu = document.createElement('div');
@@ -54,14 +34,28 @@
     '<button class="work-menu__toggle" type="button" aria-expanded="false" aria-controls="work-menu-panel" aria-label="Show case studies">' +
       '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>' +
     '</button>' +
-    '<div class="work-menu__panel" id="work-menu-panel">' + panelHTML + '</div>'
+    '<ul class="work-menu__panel" id="work-menu-panel">' + listHTML + '</ul>'
   );
 
   var toggle = menu.querySelector('.work-menu__toggle');
   var closeTimer = null;
 
+  var panel = menu.querySelector('.work-menu__panel');
+
+  // Left-aligned under "Work" when it fits; otherwise slide left so it stays on screen.
+  function fitPanel() {
+    panel.style.left = '';
+    var r = panel.getBoundingClientRect();
+    var limit = document.documentElement.clientWidth - 16;
+    if (r.right > limit) {
+      var start = parseFloat(getComputedStyle(panel).left) || 0;
+      panel.style.left = Math.max(start - (r.right - limit), -r.left + 16 + start) + 'px';
+    }
+  }
+
   function setOpen(open) {
     clearTimeout(closeTimer);
+    if (open) fitPanel();
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
@@ -74,6 +68,7 @@
     var hovered = canHover.matches && e.detail > 0 && menu.matches(':hover');
     setOpen(hovered ? true : !isOpen());
   });
+
   menu.addEventListener('mouseenter', function () { if (canHover.matches) setOpen(true); });
   menu.addEventListener('mouseleave', function () {
     if (!canHover.matches) return;
@@ -86,6 +81,8 @@
   menu.addEventListener('focusout', function (e) {
     if (isOpen() && !menu.contains(e.relatedTarget)) setOpen(false);
   });
+  window.addEventListener('resize', function () { if (isOpen()) fitPanel(); });
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen()) {
       setOpen(false);

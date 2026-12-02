@@ -25,7 +25,7 @@ window.Components = {
 
     return (
       '<section class="hero">' +
-        '<a class="hero__back" href="./index.html#featured-work">&larr; BACK TO WORK</a>' +
+        '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
         '<h1 class="hero__title">' + data.title + '</h1>' +
         '<h2 class="hero__subtitle">' + data.subtitle + '</h2>' +
         '<div class="hero__meta">' + metaCols + '</div>' +
