@@ -151,6 +151,7 @@
   // Hero image fades in on scroll (it's usually below the fold).
 
   if (isCaseStudy) {
+    fadeUp(q('.hero__back'),     { noScroll: true, delay: 0.45 });
     fadeUp(q('.hero__title'),    { noScroll: true, delay: 0.45 });
     fadeUp(q('.hero__subtitle'), { noScroll: true, delay: 0.60 });
     fadeUp(q('.hero__meta'),     { noScroll: true, delay: 0.75 });

@@ -50,6 +50,21 @@
   margin-bottom: 48px;
 }
 
+.hero__back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 31px;
+  letter-spacing: -0.04em;
+  color: var(--orange);
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+.hero__back:hover { opacity: 0.65; }
+.hero__back:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+
 .hero__title {
   font-family: 'Newsreader', serif;
   font-size: 56px;
@@ -340,4 +355,181 @@
   .hero__meta-col {
     width: 45%;
   }
+}
+
+/* ── Work dropdown (top nav, built by components/work-menu.js) ── */
+
+.work-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.work-menu__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  margin: -4px -6px -4px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.work-menu__toggle svg { transition: transform 200ms ease; }
+.work-menu__toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+
+.work-menu:hover .work-menu__toggle,
+.work-menu.is-open .work-menu__toggle,
+.site-header__links .work-menu.is-open .work-menu__link { color: var(--orange); }
+.work-menu.is-open .work-menu__toggle svg { transform: rotate(180deg); }
+
+.work-menu__panel {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: -22px;
+  z-index: 200;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 13px 12px 14px;
+  background: #F7F4EF;
+  border-top: 5px solid var(--orange);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(26, 26, 24, 0.10);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -6px;
+  transition: opacity 180ms ease-out, translate 180ms ease-out, visibility 0s linear 180ms;
+}
+/* Hover bridge across the gap between "Work" and the panel */
+.work-menu__panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 24px;
+}
+.work-menu.is-open .work-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition: opacity 180ms ease-out, translate 180ms ease-out, visibility 0s;
+}
+
+.work-menu__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.work-menu__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 4px 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--orange);
+}
+.work-menu__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.work-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-header__links .work-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.site-header__links .work-menu__item:hover,
+.site-header__links .work-menu__item[aria-current="page"] {
+  color: var(--ink);
+  background: #ECE6DC;
+}
+.site-header__links .work-menu__item:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 0;
+}
+
+.work-menu__bar {
+  flex: none;
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.work-menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.work-menu__title {
+  font-family: 'Newsreader', serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.work-menu__type {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-menu__panel,
+  .work-menu.is-open .work-menu__panel,
+  .work-menu__toggle svg { transition: none; }
+}
+
+@media (max-width: 809px) {
+  .hero__back {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  /* Anchor the panel to the right edge of the links so it stays on screen */
+  .site-header__links { position: relative; }
+  .work-menu { position: static; }
+  .work-menu__panel {
+    top: calc(100% + 14px);
+    left: auto;
+    right: 0;
+    width: min(320px, calc(100vw - 40px));
+  }
+  .work-menu__title { font-size: 17px; line-height: 22px; }
 }
