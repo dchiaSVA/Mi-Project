@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edily Learning — Darren Chia</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Domine:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Newsreader:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./components.css">
   <link rel="stylesheet" href="./case-studies.css">
@@ -19,14 +19,14 @@
     .hero__subtitle { font-weight: 500; }
 
     /* Meta block — design system spec (IBM Plex Sans labels, SG 18px values) */
-    .hero__meta-label { font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
-    .hero__meta-value { font-size: 18px; font-weight: 500; color: var(--ink); }
+    .hero__meta-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); }
+    .hero__meta-value { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
 
     /* Hero image — reference: 1.4 ratio, contain */
     .hero__image { aspect-ratio: 1.4; object-fit: contain; }
 
     /* Overview labels — SG 26px 500 (styles.css default is NR 29px 600) */
-    .overview__col-heading { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; }
+    .overview__col-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; }
 
     /* Context photo — smaller fixed height, no crop */
     .context__photo { width: 100%; height: 320px; object-fit: contain; display: block; }
@@ -36,12 +36,12 @@
 
     /* Goals subsection (Edily-specific) */
     .ed-goals { margin-top: 80px; }
-    .ed-goals__heading { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--edily); text-align: center; margin-bottom: 48px; }
+    .ed-goals__heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--edily); text-align: center; margin-bottom: 48px; }
     .ed-goals__cols { display: flex; flex-direction: row; gap: 25px; }
     .ed-goals__col { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; text-align: center; background: #fff; border: 1px solid rgba(0,0,0,0.13); border-radius: 15px; padding: 40px 20px; }
     .ed-goals__icon { width: 80px; height: 80px; display: block; border-radius: 50%; }
-    .ed-goals__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--edily); }
-    .ed-goals__body { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.6em; color: var(--ink); }
+    .ed-goals__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--edily); }
+    .ed-goals__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
 
     /* ── Comp Analysis ── */
 
@@ -53,35 +53,35 @@
     .ed-step { display: flex; flex-direction: column; gap: 24px; }
 
     /* Step mini-header + sub-label */
-    .ed-step-label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
-    .ed-sub-label { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .ed-step-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .ed-sub-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--muted); }
 
     /* Pills */
     .ed-pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-    .ed-pill { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; padding: 2px 9px; border-radius: 20px; background: var(--pill-bg); color: var(--pill-txt); }
+    .ed-pill { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; background: var(--pill-bg); color: var(--pill-txt); }
     .ed-pill--inactive { background: transparent; border: 0.5px solid var(--muted); color: var(--muted); opacity: 0.45; text-decoration: line-through; }
 
     /* Competitor rows */
     .ed-competitors { display: flex; flex-direction: column; gap: 12px; }
     .ed-competitor { display: flex; flex-direction: row; align-items: baseline; gap: 12px; opacity: 0.4; }
-    .ed-competitor__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); min-width: 64px; }
-    .ed-competitor__name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-competitor__note { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .ed-competitor__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); min-width: 64px; }
+    .ed-competitor__name { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-competitor__note { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
 
     /* Benchmark card — high-impact */
     .ed-benchmark { background: var(--card-bg); border-top: 3px solid var(--edily); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-    .ed-benchmark__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--edily); }
-    .ed-benchmark__name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-benchmark__note { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.5em; color: var(--ink); }
+    .ed-benchmark__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--edily); }
+    .ed-benchmark__name { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-benchmark__note { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
     .ed-benchmark__pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
     /* Features 2×2 grid */
     .ed-features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .ed-feature { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-    .ed-feature__num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; color: var(--edily); line-height: 1; }
-    .ed-feature__title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); }
-    .ed-feature__desc { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 21px; color: var(--ink); }
-    .ed-feature__count { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; line-height: 19px; letter-spacing: 0.02em; color: var(--muted); margin-top: 4px; }
+    .ed-feature__num { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--edily); }
+    .ed-feature__title { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-feature__desc { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
+    .ed-feature__count { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
 
     /* ── Quantitative Research ── */
 
@@ -99,49 +99,49 @@
     .ed-survey { display: flex; flex-direction: column; gap: 24px; }
 
     /* Pull quote */
-    .ed-pull-quote { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 500; line-height: 1.3em; color: var(--ink); padding: 12px 0; }
+    .ed-pull-quote { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); padding: 12px 0; }
 
     /* Hero stat (90%) */
     .ed-hero-stat { display: flex; flex-direction: column; gap: 6px; }
-    .ed-hero-stat__num { font-family: 'Space Grotesk', sans-serif; font-size: 77px; font-weight: 500; color: var(--edily); line-height: 1; letter-spacing: -0.03em; }
-    .ed-hero-stat__label { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.5em; color: var(--ink); }
+    .ed-hero-stat__num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; color: var(--edily); }
+    .ed-hero-stat__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); }
 
     /* Inline stat row */
     .ed-stats { display: flex; flex-direction: row; gap: 0; width: 100%; }
     .ed-stat { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .ed-stat__num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: var(--edily); letter-spacing: -0.04em; line-height: 1; }
-    .ed-stat__label { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted-2); line-height: 1.4em; }
+    .ed-stat__num { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--edily); }
+    .ed-stat__label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* Principles subsection */
     .ed-principles { display: flex; flex-direction: column; gap: 12px; }
-    .ed-principles__intro { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.6em; color: var(--ink); margin-bottom: 12px; }
+    .ed-principles__intro { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
     .ed-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
     .ed-card--highlight { border-top-width: 3px; border-top-color: var(--edily); }
-    .ed-card__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .ed-card__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
     .ed-card--highlight .ed-card__tag { color: var(--edily); }
-    .ed-card__title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-card__body { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--muted-2); }
+    .ed-card__title { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-card__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* ── Outcome ── */
     .ed-outcome { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; }
-    .ed-outcome__heading { font-family: 'Newsreader', serif; font-size: 32px; font-weight: 700; color: var(--ink); margin-bottom: 80px; }
-    .ed-feat-heading { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--edily); letter-spacing: -0.04em; margin-bottom: 40px; }
+    .ed-outcome__heading { font-family: var(--font-heading); font-size: var(--text-h2-size); line-height: var(--text-h2-lh); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 80px; }
+    .ed-feat-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--edily); margin-bottom: 40px; }
     .ed-outcome-feature { display: flex; flex-direction: column; }
     .ed-outcome-feature + .ed-outcome-feature { margin-top: 120px; }
     .ed-outcome-feature__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
     .ed-phones { display: flex; flex-direction: row; gap: 16px; }
     .ed-phone-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .ed-phone-img { width: 100%; height: auto; display: block; }
-    .ed-phone-label { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+    .ed-phone-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--muted); text-align: center; }
     .ed-callouts { display: flex; flex-direction: column; gap: 48px; justify-content: center; }
     .ed-callout { border-left: 3px solid var(--edily); padding-left: 13px; display: flex; flex-direction: column; gap: 6px; }
-    .ed-callout__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
-    .ed-callout__body { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; color: var(--muted-2); }
+    .ed-callout__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
+    .ed-callout__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* ── Ideation ── */
     .ed-ideation { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; }
-    .ed-ideation__heading { font-family: 'Newsreader', serif; font-size: 32px; font-weight: 700; color: var(--ink); margin-bottom: 32px; }
-    .ed-ideation__body { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.6em; color: var(--ink); margin-bottom: 48px; }
+    .ed-ideation__heading { font-family: var(--font-heading); font-size: var(--text-h2-size); line-height: var(--text-h2-lh); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 32px; }
+    .ed-ideation__body { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); margin-bottom: 48px; }
     .ed-ideation__image { width: 100%; height: auto; display: block; }
     .ed-ideation__image--tall { width: 100%; height: 100vh; object-fit: cover; display: block; margin-top: 48px; }
 
@@ -149,7 +149,7 @@
     .next-steps { margin-bottom: 200px; }
     .ck-themes { display: flex; flex-direction: column; gap: 32px; }
     .ck-theme { border-left: 3px solid var(--forest); padding-left: 13px; display: flex; flex-direction: column; gap: 12px; }
-    .ck-theme__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--forest); }
+    .ck-theme__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--forest); }
 
 /* ── Mobile ── */
     @media (max-width: 809px) {
@@ -164,7 +164,7 @@
       .ed-spine { display: none; }
 
       /* Hero stat number — too large on mobile */
-      .ed-hero-stat__num { font-size: 52px; }
+      .ed-hero-stat__num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
 
       /* Inline stat row — wrap to 2 cols */
       .ed-stats { flex-wrap: wrap; }
@@ -178,7 +178,7 @@
       .ed-phone-img { max-height: 220px; width: auto; margin: 0 auto; }
 
       /* Pull quote — reduce size */
-      .ed-pull-quote { font-size: 22px; }
+      .ed-pull-quote { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; }
 
       /* Tall ideation image: 100vh clips content on mobile → let it be natural height */
       .ed-ideation__image--tall { height: auto; object-fit: contain; }
@@ -197,34 +197,35 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="./index.html">Darren Chia</a>
-      <div class="site-header__links">
+      <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
         <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <nav class="sidebar-nav" id="sidebar-nav">
+  <nav class="sidebar-nav" id="sidebar-nav" aria-label="On this page">
     <div class="sidebar-track" id="sidebar-track">
       <div class="sidebar-track__fill" id="sidebar-fill"></div>
     </div>
-    <a href="#ed-overview"><span class="sidebar-node"></span><span class="sidebar-label">OVERVIEW</span></a>
-    <a href="#problem-statement"><span class="sidebar-node"></span><span class="sidebar-label">CONTEXT</span></a>
-    <a href="#comp-analysis"><span class="sidebar-node"></span><span class="sidebar-label">RESEARCH</span></a>
-    <a href="#ideation"><span class="sidebar-node"></span><span class="sidebar-label">IDEATION</span></a>
-    <a href="#outcome"><span class="sidebar-node"></span><span class="sidebar-label">OUTCOME</span></a>
-    <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">TAKEAWAYS</span></a>
+    <a href="#ed-overview"><span class="sidebar-node"></span><span class="sidebar-label">Overview</span></a>
+    <a href="#problem-statement"><span class="sidebar-node"></span><span class="sidebar-label">Context</span></a>
+    <a href="#comp-analysis"><span class="sidebar-node"></span><span class="sidebar-label">Research</span></a>
+    <a href="#ideation"><span class="sidebar-node"></span><span class="sidebar-label">Ideation</span></a>
+    <a href="#outcome"><span class="sidebar-node"></span><span class="sidebar-label">Outcome</span></a>
+    <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">Takeaways</span></a>
   </nav>
 
   <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
 
-  <div class="page-wrapper">
+  <main class="page-wrapper" id="main" tabindex="-1">
 
     <!-- Hero -->
     <div id="ed-hero"></div>
@@ -290,7 +291,7 @@
 
           <!-- Step 1 -->
           <div class="ed-step">
-            <p class="ed-step-label">STEP 1 - FILTERING THE FRAMEWORK</p>
+            <p class="ed-step-label">Step 1 - Filtering The Framework</p>
             <p class="ed-sub-label">8 drives evaluated - 3 prioritized for a learning context</p>
             <div class="ed-pills">
               <span class="ed-pill">Dev &amp; Accomplishment</span>
@@ -306,7 +307,7 @@
 
           <!-- Step 2 -->
           <div class="ed-step">
-            <p class="ed-step-label">STEP 2 - MAPPING COMPETITORS</p>
+            <p class="ed-step-label">Step 2 - Mapping Competitors</p>
             <div class="ed-competitors">
               <div class="ed-competitor">
                 <span class="ed-competitor__tag">Gaming</span>
@@ -343,7 +344,7 @@
 
           <!-- Step 3 -->
           <div class="ed-step">
-            <p class="ed-step-label">FEATURES TO INVESTIGATE IN SURVEY</p>
+            <p class="ed-step-label">Features To Investigate In Survey</p>
             <div class="ed-features-grid">
               <div class="ed-feature">
                 <span class="ed-feature__num">1</span>
@@ -397,7 +398,7 @@
             </div>
             <div class="ed-spine__content">
               <div class="ed-survey">
-                <p class="ed-step-label">SURVEY 1 - GENERAL GAMIFICATION - 47 RESPONSES</p>
+                <p class="ed-step-label">Survey 1 - General Gamification - 47 Responses</p>
                 <p class="ed-pull-quote">People don't want to feel like they're grinding. They want to <span class="ed-accent">see they're moving.</span></p>
                 <div class="ed-stats">
                   <div class="ed-stat">
@@ -426,7 +427,7 @@
             </div>
             <div class="ed-spine__content">
               <div class="ed-survey">
-                <p class="ed-step-label">SURVEY 2 - DUOLINGO USERS - LONG TERM RETENTION</p>
+                <p class="ed-step-label">Survey 2 - Duolingo Users - Long Term Retention</p>
                 <div class="ed-hero-stat">
                   <span class="ed-hero-stat__num">90%</span>
                   <p class="ed-hero-stat__label">of long-term Duolingo users open the app every single day.</p>
@@ -452,7 +453,7 @@
 
           <!-- What This Means for Design -->
           <div class="ed-principles">
-            <p class="ed-step-label">WHAT THIS MEANS FOR DESIGN</p>
+            <p class="ed-step-label">What This Means For Design</p>
             <p class="ed-principles__intro">The research told us what to build and what to avoid. Streaks, progress bars, practice questions — yes. Mechanics that make users feel trapped — never.</p>
             <div class="ed-card">
               <span class="ed-card__tag">Principle 1</span>
@@ -584,7 +585,7 @@
     <section class="next-steps" id="takeaways">
       <div class="next-steps__inner">
         <div class="next-steps__header">
-          <h3 class="next-steps__heading">Takeaways</h3>
+          <h2 class="next-steps__heading">Takeaways</h2>
         </div>
         <p class="methodology__body">First end-to-end UX project in a professional setting. First time running a full research pipeline from scratch, solo.</p>
         <div class="ck-themes">
@@ -604,7 +605,7 @@
       </div>
     </section>
 
-  </div><!-- close .page-wrapper -->
+  </main><!-- close .page-wrapper -->
 
   <div id="footer-placeholder"></div>
 

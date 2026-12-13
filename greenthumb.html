@@ -5,53 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GreenThumb — Darren Chia</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Domine:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Newsreader:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&family=Spline+Sans+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./components.css">
   <link rel="stylesheet" href="./case-studies.css">
   <style>
     :root { --forest: #2d6a4f; }
-    .overview__col-heading { font-family: 'Space Grotesk', sans-serif; }
-    .hero__meta-label { font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
-    .hero__meta-value { font-size: 18px; font-weight: 500; color: var(--ink); }
+    .overview__col-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; }
+    .hero__meta-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); }
+    .hero__meta-value { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
     .ck-themes { display: flex; flex-direction: column; gap: 32px; }
     .ck-theme { border-left: 3px solid var(--forest); padding-left: 13px; display: flex; flex-direction: column; gap: 12px; }
-    .ck-theme__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--forest); }
-    .overview__lead { font-family: 'Space Grotesk', sans-serif; }
+    .ck-theme__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--forest); }
+    .overview__lead { font-family: var(--font-body); }
     .hero__title    { font-weight: 600; }
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Section 1: Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="./index.html">Darren Chia</a>
-      <div class="site-header__links">
+      <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
         <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <nav class="sidebar-nav" id="sidebar-nav">
+  <nav class="sidebar-nav" id="sidebar-nav" aria-label="On this page">
     <div class="sidebar-track" id="sidebar-track">
       <div class="sidebar-track__fill" id="sidebar-fill"></div>
     </div>
-    <a href="#cs-overview"><span class="sidebar-node"></span><span class="sidebar-label">OVERVIEW</span></a>
-    <a href="#context"><span class="sidebar-node"></span><span class="sidebar-label">CONTEXT</span></a>
-    <a href="#method"><span class="sidebar-node"></span><span class="sidebar-label">RESEARCH</span></a>
-    <a href="#synthesis"><span class="sidebar-node"></span><span class="sidebar-label">FINDINGS</span></a>
-    <a href="#solutions"><span class="sidebar-node"></span><span class="sidebar-label">SOLUTION</span></a>
-    <a href="#conclusion"><span class="sidebar-node"></span><span class="sidebar-label">NEXT STEPS</span></a>
+    <a href="#cs-overview"><span class="sidebar-node"></span><span class="sidebar-label">Overview</span></a>
+    <a href="#context"><span class="sidebar-node"></span><span class="sidebar-label">Context</span></a>
+    <a href="#method"><span class="sidebar-node"></span><span class="sidebar-label">Research</span></a>
+    <a href="#synthesis"><span class="sidebar-node"></span><span class="sidebar-label">Findings</span></a>
+    <a href="#solutions"><span class="sidebar-node"></span><span class="sidebar-label">Solution</span></a>
+    <a href="#conclusion"><span class="sidebar-node"></span><span class="sidebar-label">Next Steps</span></a>
   </nav>
 
   <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
 
-  <div class="page-wrapper">
+  <main class="page-wrapper" id="main" tabindex="-1">
     <!-- Section 1 -->
     <!-- Section 2 -->
     <div id="cs-hero"></div>
@@ -135,7 +136,7 @@
 
         <!-- Constraint block -->
         <div class="findings__constraint">
-          <span class="findings__constraint-label">CONSTRAINT</span>
+          <span class="findings__constraint-label">Constraint</span>
           <div class="findings__stat-row">
             <span class="findings__stat-number">$10K</span>
             <span class="findings__stat-text">Annual Budget, 550+ Gardens</span>
@@ -147,7 +148,7 @@
         <!-- What this creates divider -->
         <div class="findings__divider">
           <div class="findings__divider-line"></div>
-          <span class="findings__divider-label">WHAT THIS CREATES</span>
+          <span class="findings__divider-label">What This Creates</span>
           <div class="findings__divider-line"></div>
         </div>
 
@@ -170,7 +171,7 @@
         <!-- On the ground divider -->
         <div class="findings__divider">
           <div class="findings__divider-line"></div>
-          <span class="findings__divider-label">ON THE GROUND</span>
+          <span class="findings__divider-label">On The Ground</span>
           <div class="findings__divider-line"></div>
         </div>
 
@@ -184,7 +185,7 @@
         </div>
 
         <div class="findings__core-insight">
-          <p class="findings__core-insight-label">CORE INSIGHT</p>
+          <p class="findings__core-insight-label">Core Insight</p>
           <p class="findings__core-insight-text">The people most capable of fixing the onboarding problem are the same people too burned out to fix it.</p>
         </div>
 
@@ -211,7 +212,7 @@
         <!-- Volunteer closeup divider -->
         <div class="findings__divider">
           <div class="findings__divider-line"></div>
-          <span class="findings__divider-label">VOLUNTEER CLOSEUP</span>
+          <span class="findings__divider-label">Volunteer Closeup</span>
           <div class="findings__divider-line"></div>
         </div>
 
@@ -334,11 +335,11 @@
                 <div class="gt-spread"><div class="img-block img-block--full"><img src="./images/gt-solution-01-opt.webp" alt="Pamphlet spread 1" width="1920" height="1075" loading="lazy"></div></div>
                 <div class="gt-spread"><div class="img-block img-block--full"><img src="./images/gt-solution-02-opt.webp" alt="Pamphlet spread 2" width="1920" height="1075" loading="lazy"></div></div>
               </div>
-              <div class="gt-pill-row gt-fade gt-d4">
-                <span class="gt-pill">Take-home format</span>
-                <span class="gt-pill">No digital barrier</span>
-                <span class="gt-pill">Garden-specific</span>
-              </div>
+              <ul class="gt-pill-row gt-fade gt-d4 tag-list" role="list">
+                <li class="gt-pill">Take-home format</li>
+                <li class="gt-pill">No digital barrier</li>
+                <li class="gt-pill">Garden-specific</li>
+              </ul>
             </div>
             <div class="gt-spine-section">
               <div class="gt-spine-label gt-fade">What each spread solves</div>
@@ -414,7 +415,7 @@
       </div>
     </section>
     <!-- Section 13 -->
-    </div><!-- close .page-wrapper -->
+    </main><!-- close .page-wrapper -->
 
     <footer class="footer">
       <div class="footer__connect">

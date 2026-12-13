@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Lora:wght@700&family=Newsreader:ital,wght@0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@400;500;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./components.css">
 
@@ -80,21 +80,12 @@
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
       color: var(--ink);
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 500;
+      font-family: var(--font-body);
+      font-weight: 400;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 80px 24px 160px;
-      padding-top: 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 80px;
-    }
 
     a { color: inherit; text-decoration: none; }
     ul, ol { list-style: none; }
@@ -156,11 +147,11 @@
     }
 
     .nav-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
+      font-family: var(--font-body);
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-lh);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 22px;
+      letter-spacing: 0;
       color: var(--orange);
       padding-left: 24px;
       display: flex;
@@ -189,10 +180,11 @@
     }
 
     .nav-links a {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: 0;
       color: var(--ink);
       -webkit-text-stroke: 0.4px var(--ink);
     }
@@ -245,10 +237,10 @@
     }
 
     .hero-name {
-      font-family: 'Caprasimo', cursive;
-      font-size: 88px;
+      font-family: var(--font-display);
+      font-size: var(--text-display-size);
+      line-height: var(--text-display-lh);
       font-weight: 400;
-      line-height: 1em;
       letter-spacing: -0.03em;
       color: #2d6a4f;
       text-align: left;
@@ -264,12 +256,12 @@
     }
 
     .hero-pitch {
+      font-family: var(--font-body);
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-lh);
+      font-weight: 600;
+      letter-spacing: 0;
       max-width: 394px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 23px;
       color: #3a3a38;
     }
 
@@ -279,7 +271,7 @@
     }
 
     .hero-star {
-      font-family: 'Spline Sans Mono', monospace;
+      font-family: var(--font-body);
       font-size: 40px;
       letter-spacing: -0.06em;
       line-height: 23px;
@@ -296,20 +288,20 @@
     }
 
     .hero-mfa {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px;
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 22px;
+      letter-spacing: 0;
       color: #080821;
     }
 
     .hero-sva-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 22px;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: 0;
       color: var(--orange);
     }
 
@@ -363,13 +355,13 @@
     }
 
     .divider-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: var(--font-weight-strong);
       letter-spacing: 0.05em;
-      line-height: 36px;
-      color: var(--muted);
       text-transform: uppercase;
+      color: var(--muted);
       white-space: nowrap;
     }
 
@@ -392,11 +384,11 @@
     }
 
     .fw-section-header {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 23px;
+      font-family: var(--font-body);
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-lh);
       font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.3em;
+      letter-spacing: 0;
       color: #707070;
       text-align: center;
     }
@@ -460,39 +452,41 @@
     /* Tags row */
     .card-tags {
       display: flex;
-      flex-flow: row;
+      flex-flow: row wrap;
       align-items: center;
-      gap: 10px;
-      height: 27px;
+      gap: 8px 10px;
     }
 
     /* Pills */
     .pill {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 10px;
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       border-radius: 9px;
       padding: 4px 10px;
       white-space: nowrap;
-      line-height: 1;
     }
 
     /* Card title */
     .card-title {
-      font-family: 'Newsreader', serif;
-      font-weight: 800;
+      font-family: var(--font-heading);
+      font-size: var(--text-h3-size);
+      line-height: var(--text-h3-lh);
+      font-weight: 700;
       letter-spacing: -0.01em;
       color: #3a3a38;
     }
 
     /* Card description */
     .card-desc {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
       font-weight: 700;
-      line-height: 1.5em;
+      letter-spacing: 0;
       color: rgba(58, 58, 56, 0.8);
     }
 
@@ -506,10 +500,6 @@
       padding: 10px 30px 25px;
     }
 
-    .card--greenthumb .card-title {
-      font-size: 23px;
-      line-height: 37px;
-    }
 
     .pill--gt-filled {
       background: #2d6a4f;
@@ -532,10 +522,6 @@
       padding: 10px 25px 25px;
     }
 
-    .card--edily .card-title {
-      font-size: 23px;
-      line-height: 44px;
-    }
 
     .pill--edily-filled {
       background: #1145c0;
@@ -581,10 +567,6 @@
       justify-content: center;
     }
 
-    .card--cooking .card-title {
-      font-size: 26px;
-      line-height: 44px;
-    }
 
     .pill--cook-filled {
       background: #b65214;
@@ -614,10 +596,11 @@
 
     /* Shared section header (title only, no divider row) */
     .section-title {
-      font-family: 'Newsreader', serif;
-      font-size: 32px;
+      font-family: var(--font-heading);
+      font-size: var(--text-h2-size);
+      line-height: var(--text-h2-lh);
       font-weight: 700;
-      line-height: 1.3em;
+      letter-spacing: -0.01em;
       color: var(--ink);
       margin-bottom: 32px;
     }
@@ -739,10 +722,11 @@
     }
 
     .portrait-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 26px;
+      font-family: var(--font-heading);
+      font-size: var(--text-h3-size);
+      line-height: var(--text-h3-lh);
       font-weight: 700;
-      line-height: 1.4em;
+      letter-spacing: -0.01em;
       color: var(--orange);
       text-align: center;
     }
@@ -778,20 +762,22 @@
     }
 
     .about-bio p {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.6em;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: 400;
+      letter-spacing: 0;
       color: #2b2b28;
     }
 
     .btn-resume {
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: 400;
+      letter-spacing: 0;
       display: inline-flex;
       align-items: center;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
       color: #080821;
       border: 1px solid #080821;
       border-radius: 56px;
@@ -821,11 +807,11 @@
     }
 
     .exp-section-header {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 28px;
+      font-family: var(--font-body);
+      font-size: var(--text-h4-size);
+      line-height: var(--text-h4-lh);
+      font-weight: 700;
+      letter-spacing: 0;
       color: rgba(8, 8, 33, 0.6);
     }
 
@@ -868,9 +854,11 @@
     .exp-role,
     .exp-year,
     .exp-company {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 16px;
-      font-weight: 500;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: 400;
+      letter-spacing: 0;
       color: #080821;
     }
 
@@ -916,21 +904,23 @@
     }
 
     .exp-body-tags {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 14px;
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
       font-weight: 500;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: var(--muted);
     }
 
     .exp-body-desc {
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
+      font-weight: 500;
+      letter-spacing: 0;
       display: flex;
       flex-direction: column;
       gap: 1em;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 15px;
-      font-weight: 500;
-      line-height: 1.6em;
       color: var(--muted);
     }
 
@@ -950,12 +940,12 @@
     }
 
     .connect-heading {
-      flex: 2;
-      font-family: 'Lora', serif;
-      font-size: 30px;
+      font-family: var(--font-heading);
+      font-size: var(--text-h3-size);
+      line-height: var(--text-h3-lh);
       font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 44px;
+      letter-spacing: -0.01em;
+      flex: 2;
       color: #585d74;
     }
 
@@ -974,18 +964,20 @@
     }
 
     .connect-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.6em;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: var(--font-weight-strong);
+      letter-spacing: 0;
       color: #2b2b28;
     }
 
     .connect-value {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 1.6em;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: 400;
+      letter-spacing: 0;
       color: #080821;
     }
 
@@ -1018,18 +1010,20 @@
     }
 
     .footer-meta {
-      font-family: 'Spline Sans Mono', monospace;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.01em;
+      font-family: var(--font-body);
+      font-size: var(--text-small-size);
+      line-height: var(--text-small-lh);
+      font-weight: 500;
+      letter-spacing: 0;
       color: #585d74;
     }
 
     .footer-val {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+      font-family: var(--font-body);
+      font-size: var(--text-body-size);
+      line-height: var(--text-body-lh);
+      font-weight: 400;
+      letter-spacing: 0;
       color: #080821;
     }
 
@@ -1062,8 +1056,11 @@
         padding-bottom: 16px;
       }
 
+      /* Phone header: logo drops to body size, links to small, so neither wraps */
       .site-header__logo {
-        font-size: 17px;
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-lh);
+        white-space: nowrap;
       }
 
       .site-header__links {
@@ -1071,7 +1068,13 @@
       }
 
       .site-header__links a {
-        font-size: 14px;
+        font-size: var(--text-small-size);
+        line-height: var(--text-small-lh);
+      }
+
+      .site-header__links > a,
+      .site-header__links .work-menu__link {
+        white-space: nowrap;
       }
 
       /* Hero: stack vertically */
@@ -1081,7 +1084,6 @@
         gap: 24px;
       }
 
-      .hero-name { font-size: 56px; }
 
       .hero-pitch-col {
         width: 100%;
@@ -1095,8 +1097,8 @@
       }
 
       .hero-pitch {
-        font-size: 17px;
-        line-height: 1.5;
+        font-size: var(--text-body-size);
+        line-height: var(--text-body-lh);
       }
 
       .hero-star { font-size: 28px; }
@@ -1217,6 +1219,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
 
   <!-- ============================================
@@ -1226,11 +1229,11 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="./index.html">Darren Chia</a>
-      <div class="site-header__links">
+      <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
         <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -1239,7 +1242,7 @@
        PAGE COLUMN — all sections live inside
   ============================================= -->
 
-  <div class="page-col">
+  <main class="page-col" id="main" tabindex="-1">
 
 
     <!-- ==========================================
@@ -1312,7 +1315,7 @@
       <div class="card-group">
 
         <div class="divider-row" aria-hidden="true">
-          <span class="divider-label divider-label--orange">PRACTICE</span>
+          <span class="divider-label divider-label--orange">Practice</span>
           <span class="divider-line"></span>
         </div>
 
@@ -1330,11 +1333,11 @@
                   style="background-color: #E8E4DE" width="4941" height="3294">
               </div>
               <div class="card-content">
-                <div class="card-tags">
-                  <span class="pill pill--gt-filled">GRAD SCHOOL</span>
-                  <span class="pill pill--gt-outline">SERVICE DESIGN</span>
-                  <span class="pill pill--gt-outline">UX RESEARCH</span>
-                </div>
+                <ul class="card-tags tag-list" role="list">
+                  <li class="pill pill--gt-filled">Grad School</li>
+                  <li class="pill pill--gt-outline">Service Design</li>
+                  <li class="pill pill--gt-outline">UX Research</li>
+                </ul>
                 <h2 class="card-title">GreenThumb: Scaling Belonging Across NYC Gardens</h2>
                 <p class="card-desc">Uncovering why volunteers disengage from NYC's largest community gardening program and helping gardens actually retain the people who show up.</p>
               </div>
@@ -1353,11 +1356,11 @@
                   style="background-color: #E8E4DE" width="3500" height="2500">
               </div>
               <div class="card-content">
-                <div class="card-tags">
-                  <span class="pill pill--edily-filled">INTERNSHIP</span>
-                  <span class="pill pill--edily-outline">FEATURE DESIGN</span>
-                  <span class="pill pill--edily-outline">PRODUCT STRATEGY</span>
-                </div>
+                <ul class="card-tags tag-list" role="list">
+                  <li class="pill pill--edily-filled">Internship</li>
+                  <li class="pill pill--edily-outline">Feature Design</li>
+                  <li class="pill pill--edily-outline">Product Strategy</li>
+                </ul>
                 <h2 class="card-title">Edily Gamification</h2>
                 <p class="card-desc">Designing gamification features for a short-form educational video platform — exploring how to drive real student learning, not just engagement.</p>
               </div>
@@ -1372,7 +1375,7 @@
       <div class="card-group" style="margin-top: 32px;">
 
         <div class="divider-row" aria-hidden="true">
-          <span class="divider-label divider-label--orange">EXPLORATION</span>
+          <span class="divider-label divider-label--orange">Exploration</span>
           <span class="divider-line"></span>
         </div>
 
@@ -1387,11 +1390,11 @@
                 style="background-color: #E8E4DE" width="4500" height="3000">
             </div>
             <div class="card-content">
-              <div class="card-tags">
-                <span class="pill pill--cook-filled">SPECULATIVE</span>
-                <span class="pill pill--cook-outline">UX RESEARCH</span>
-                <span class="pill pill--cook-outline">BEHAVIOR CHANGE</span>
-              </div>
+              <ul class="card-tags tag-list" role="list">
+                <li class="pill pill--cook-filled">Speculative</li>
+                <li class="pill pill--cook-outline">UX Research</li>
+                <li class="pill pill--cook-outline">Behavior Change</li>
+              </ul>
               <h2 class="card-title">Reframing Healthy Cooking Habits</h2>
               <p class="card-desc">Reframing why unhealthy eating and cooking feel disconnected — and reframing the problem entirely to design solutions that actually fit people's lives.</p>
             </div>
@@ -1584,7 +1587,7 @@
 
     </div><!-- /info-sections -->
 
-  </div><!-- /page-col -->
+  </main><!-- /page-col -->
 
 
   <!-- ============================================
@@ -1742,6 +1745,8 @@
     nameEl.innerHTML = lines.map(function (l) {
       return '<span style="display:block;will-change:opacity,transform;opacity:0;transform:translateY(-20px)">' + l + '</span>';
     }).join('');
+    // The two block lines would be read as "DarrenChia"; give the heading its spoken name
+    nameEl.setAttribute('aria-label', lines.join(' ').replace(/\s+/g, ' ').trim());
     nameEl.querySelectorAll('span').forEach(function (span, i) {
       setTimeout(function () {
         requestAnimationFrame(function () {

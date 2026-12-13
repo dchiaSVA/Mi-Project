@@ -27,7 +27,7 @@ window.Components = {
       '<section class="hero">' +
         '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
         '<h1 class="hero__title">' + data.title + '</h1>' +
-        '<h2 class="hero__subtitle">' + data.subtitle + '</h2>' +
+        '<p class="hero__subtitle">' + data.subtitle + '</p>' +
         '<div class="hero__meta">' + metaCols + '</div>' +
       '</section>'
     );
@@ -69,6 +69,7 @@ window.Components = {
 
     return (
       '<section class="overview"' + idAttr + '>' +
+        '<h2 class="sr-only">Overview</h2>' +
         '<div class="overview__inner">' +
           lead +
           '<div class="overview__cols">' + cols + '</div>' +

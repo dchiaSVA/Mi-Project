@@ -21,6 +21,38 @@
   /* Card */
   --card-bg: #F7F4EF;
   --card-border: rgba(0,0,0,0.13);
+
+  /* Type — mirrors the Figma "Type" variables (Portfolio V2 style guide).
+     Base 18px x 1.25 (major third), 14px floor. rem so text follows the
+     reader's browser size (WCAG 1.4.4). */
+  --font-body: 'Karla', system-ui, sans-serif;
+  --font-heading: 'EB Garamond', Georgia, serif;
+  --font-display: 'Caprasimo', Georgia, serif;
+  --font-weight-strong: 600;
+  --font-weight-h3-sans: 500;
+
+  --text-display-size: 5.5rem;     --text-display-lh: 6.0625rem;  /* 88 / 97 */
+  --text-stat-xl-size: 4.375rem;   --text-stat-xl-lh: 4.8125rem;  /* 70 / 77 */
+  --text-title-size: 3.5rem;       --text-title-lh: 4.125rem;     /* 56 / 66 */
+  --text-stat-size: 2.75rem;       --text-stat-lh: 3rem;          /* 44 / 48 */
+  --text-h2-size: 2.1875rem;       --text-h2-lh: 2.75rem;         /* 35 / 44 */
+  --text-h3-size: 1.75rem;         --text-h3-lh: 2.25rem;         /* 28 / 36 */
+  --text-h4-size: 1.375rem;        --text-h4-lh: 1.8125rem;       /* 22 / 29 */
+  --text-body-size: 1.125rem;      --text-body-lh: 1.8125rem;     /* 18 / 29 */
+  --text-small-size: 0.875rem;     --text-small-lh: 1.3125rem;    /* 14 / 21 */
+}
+
+/* Phones: ratio drops to ~1.2 so big type fits; body and small stay put. */
+@media (max-width: 809px) {
+  :root {
+    --text-display-size: 3.5rem;   --text-display-lh: 3.875rem;   /* 56 / 62 */
+    --text-stat-xl-size: 3.25rem;  --text-stat-xl-lh: 3.625rem;   /* 52 / 58 */
+    --text-title-size: 2.75rem;    --text-title-lh: 3.25rem;      /* 44 / 52 */
+    --text-stat-size: 2.25rem;     --text-stat-lh: 2.5rem;        /* 36 / 40 */
+    --text-h2-size: 1.875rem;      --text-h2-lh: 2.375rem;        /* 30 / 38 */
+    --text-h3-size: 1.625rem;      --text-h3-lh: 2.125rem;        /* 26 / 34 */
+    --text-h4-size: 1.3125rem;     --text-h4-lh: 1.75rem;         /* 21 / 28 */
+  }
 }
 
 html {
@@ -36,7 +68,8 @@ html {
 /* ── Base ── */
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -60,4 +93,48 @@ body {
 .anim-up {
   will-change: transform;
   transform: translateZ(0);
+}
+
+/* ── Accessibility helpers ── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Lists used for tag/pill groups keep their original look */
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cooking Reframe — Darren Chia</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Domine:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Newsreader:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./components.css">
   <link rel="stylesheet" href="./case-studies.css">
@@ -19,14 +19,14 @@
     .hero__subtitle { font-weight: 500; }
 
     /* Meta block — design system spec (IBM Plex Sans labels, SG 18px values) */
-    .hero__meta-label { font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
-    .hero__meta-value { font-size: 18px; font-weight: 500; color: var(--ink); }
+    .hero__meta-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); }
+    .hero__meta-value { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
 
     /* Hero image — reference: 1.4 ratio, contain */
     .hero__image { aspect-ratio: 1.4; object-fit: contain; }
 
     /* Overview labels — SG 26px 500 (styles.css default is NR 29px 600) */
-    .overview__col-heading { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 500; }
+    .overview__col-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; }
 
     /* Context photo — smaller fixed height, no crop */
     .context__photo { width: 100%; height: 320px; object-fit: contain; display: block; }
@@ -42,35 +42,35 @@
     .ed-step { display: flex; flex-direction: column; gap: 48px; padding: 50px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
 
     /* Step mini-header + sub-label */
-    .ed-step-label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
-    .ed-sub-label { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .ed-step-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .ed-sub-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--muted); }
 
     /* Pills */
     .ed-pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
-    .ed-pill { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; padding: 2px 9px; border-radius: 20px; background: var(--pill-bg); color: var(--pill-txt); }
+    .ed-pill { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; background: var(--pill-bg); color: var(--pill-txt); }
     .ed-pill--inactive { background: transparent; border: 0.5px solid var(--muted); color: var(--muted); opacity: 0.45; text-decoration: line-through; }
 
     /* Competitor rows */
     .ed-competitors { display: flex; flex-direction: column; gap: 12px; }
     .ed-competitor { display: flex; flex-direction: row; align-items: baseline; gap: 12px; opacity: 0.4; }
-    .ed-competitor__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); min-width: 64px; }
-    .ed-competitor__name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-competitor__note { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); }
+    .ed-competitor__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); min-width: 64px; }
+    .ed-competitor__name { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-competitor__note { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
 
     /* Benchmark card — high-impact */
     .ed-benchmark { background: var(--card-bg); border-top: 3px solid var(--cooking); border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-    .ed-benchmark__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cooking); }
-    .ed-benchmark__name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-benchmark__note { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.5em; color: var(--ink); }
+    .ed-benchmark__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cooking); }
+    .ed-benchmark__name { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-benchmark__note { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
     .ed-benchmark__pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
     /* Features 2×2 grid */
     .ed-features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .ed-feature { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-    .ed-feature__num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; color: var(--cooking); line-height: 1; }
-    .ed-feature__title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); }
-    .ed-feature__desc { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--muted-2); }
-    .ed-feature__count { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); margin-top: 4px; }
+    .ed-feature__num { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--cooking); }
+    .ed-feature__title { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-feature__desc { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
+    .ed-feature__count { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
 
     /* Spine layout */
     .ed-spine-wrap { display: flex; flex-direction: row; gap: 28px; align-items: stretch; }
@@ -86,44 +86,44 @@
     .ed-survey { display: flex; flex-direction: column; gap: 24px; }
 
     /* Pull quote */
-    .ed-pull-quote { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 500; line-height: 1.3em; color: var(--ink); padding: 12px 0; }
+    .ed-pull-quote { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); padding: 12px 0; }
 
     /* Hero stat */
     .ed-hero-stat { display: flex; flex-direction: column; gap: 6px; }
-    .ed-hero-stat__num { font-family: 'Space Grotesk', sans-serif; font-size: 77px; font-weight: 500; color: var(--cooking); line-height: 1; letter-spacing: -0.03em; }
-    .ed-hero-stat__label { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.5em; color: var(--ink); }
+    .ed-hero-stat__num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; color: var(--cooking); }
+    .ed-hero-stat__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); }
 
     /* Inline stat row */
     .ed-stats { display: flex; flex-direction: row; gap: 0; width: 100%; }
     .ed-stat { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .ed-stat__num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: var(--cooking); letter-spacing: -0.04em; line-height: 1; }
-    .ed-stat__label { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted-2); line-height: 1.4em; }
+    .ed-stat__num { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--cooking); }
+    .ed-stat__label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* Principles subsection */
     .ed-principles { display: flex; flex-direction: column; gap: 12px; }
-    .ed-principles__intro { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.6em; color: var(--ink); margin-bottom: 12px; }
+    .ed-principles__intro { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
     .ed-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
     .ed-card--highlight { border-top-width: 3px; border-top-color: var(--cooking); }
-    .ed-card__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .ed-card__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
     .ed-card--highlight .ed-card__tag { color: var(--cooking); }
-    .ed-card__title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ed-card__body { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--muted-2); }
+    .ed-card__title { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+    .ed-card__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* Outcome / Solution */
     .ed-outcome { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; }
-    .ed-outcome__heading { font-family: 'Newsreader', serif; font-size: 32px; font-weight: 700; color: var(--ink); margin-bottom: 80px; }
-    .ed-feat-heading { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--cooking); letter-spacing: -0.04em; margin-bottom: 40px; }
+    .ed-outcome__heading { font-family: var(--font-heading); font-size: var(--text-h2-size); line-height: var(--text-h2-lh); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 80px; }
+    .ed-feat-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--cooking); margin-bottom: 40px; }
     .ed-outcome-feature { display: flex; flex-direction: column; }
     .ed-outcome-feature + .ed-outcome-feature { margin-top: 120px; }
     .ed-outcome-feature__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
     .ed-phones { display: flex; flex-direction: row; gap: 16px; }
     .ed-phone-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .ed-phone-img { width: 100%; height: auto; display: block; }
-    .ed-phone-label { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+    .ed-phone-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--muted); text-align: center; }
     .ed-callouts { display: flex; flex-direction: column; gap: 48px; justify-content: center; }
     .ed-callout { border-left: 3px solid var(--cooking); padding-left: 13px; display: flex; flex-direction: column; gap: 6px; }
-    .ed-callout__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
-    .ed-callout__body { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; color: var(--muted-2); }
+    .ed-callout__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
+    .ed-callout__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
 
     /* ── Testing — Spine grid (findings ↔ principles) ── */
     .ck-spine-grid { display: flex; flex-direction: column; }
@@ -135,30 +135,30 @@
 
     .ck-finding-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
     .ck-finding-card--hi { border-top-width: 3px; border-top-color: var(--cooking); }
-    .ck-finding-tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; line-height: 19px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--cooking); }
+    .ck-finding-tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cooking); }
     .ck-finding-tag--default { color: var(--muted); }
-    .ck-finding-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .ck-finding-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
     .ck-finding-title--default { color: var(--ink); }
-    .ck-finding-body { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); line-height: 21px; }
-    .ck-finding-quote { font-style: italic; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: #585D74; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,0.07); line-height: 21px; }
+    .ck-finding-body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
+    .ck-finding-quote { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; font-style: italic; color: #585D74; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,0.07); }
 
     .ck-principle-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-    .ck-principle-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.2; }
-    .ck-principle-body { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); line-height: 21px; }
-    .ck-principle-card .ed-pill { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 19px; }
+    .ck-principle-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
+    .ck-principle-body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
+    .ck-principle-card .ed-pill { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 
     /* ── Testing — Winning reframe 3-col ── */
     .ck-frames-grid { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 10px; align-items: start; }
     .ck-frame-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
     .ck-frame-card--winner { border-top-width: 3px; border-top-color: var(--cooking); }
-    .ck-frame-eyebrow { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .ck-frame-eyebrow { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
     .ck-frame-card--winner .ck-frame-eyebrow { color: var(--cooking); }
-    .ck-frame-badge { display: inline-block; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; background: var(--cooking); color: white; padding: 2px 9px; border-radius: 20px; align-self: flex-start; }
-    .ck-frame-title { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .ck-frame-badge { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; display: inline-block; background: var(--cooking); color: white; padding: 2px 9px; border-radius: 20px; align-self: flex-start; }
+    .ck-frame-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
     .ck-frame-card--winner .ck-frame-title { color: var(--cooking); }
-    .ck-frame-tagline { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.55; }
+    .ck-frame-tagline { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); }
     .ck-frame-tags { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,0.07); }
-    .ck-frame-tag { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; padding: 2px 9px; border-radius: 20px; display: inline-block; align-self: flex-start; }
+    .ck-frame-tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; display: inline-block; align-self: flex-start; }
     .ck-frame-tag--on { background: var(--pill-bg); color: var(--pill-txt); }
     .ck-frame-tag--off { border: 0.5px solid var(--muted); color: var(--muted); opacity: 0.45; text-decoration: line-through; }
 
@@ -167,8 +167,8 @@
 
     /* ── Testing — Why environment left-border block ── */
     .ck-why-block { border-left: 3px solid var(--cooking); padding-left: 13px; display: flex; flex-direction: column; }
-    .ck-why-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
-    .ck-why-row { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 0.5px solid rgba(0,0,0,0.08); font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.65; color: var(--ink); }
+    .ck-why-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .ck-why-row { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 0.5px solid rgba(0,0,0,0.08); color: var(--ink); }
     .ck-why-row:last-child { border-bottom: 0.5px solid rgba(0,0,0,0.08); }
     .ck-why-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cooking); flex-shrink: 0; margin-top: 7px; }
 
@@ -180,27 +180,27 @@
     .ck-di-details { display: flex; flex-direction: column; gap: 80px; margin-top: 80px; }
     .ck-di-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
     .ck-di-detail__text { display: flex; flex-direction: column; gap: 10px; }
-    .ck-di-detail__title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3em; color: var(--ink); }
-    .ck-di-detail__body { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.6em; color: var(--muted-2); }
+    .ck-di-detail__title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
+    .ck-di-detail__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
     .ck-di-detail__phone { width: 100%; height: auto; display: block; }
 
     /* Takeaways */
     .next-steps { margin-bottom: 200px; }
     .ck-takeaways-img { width: 265px; height: auto; display: block; margin: 0 auto; }
     .ed-takeaways { display: flex; flex-direction: column; }
-    .ed-takeaways__heading { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--cooking); margin-bottom: 32px; }
+    .ed-takeaways__heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; color: var(--cooking); margin-bottom: 32px; }
     .ed-takeaways__body { display: flex; flex-direction: column; gap: 48px; }
-    .ed-takeaways__body p { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 500; line-height: 1.6em; color: var(--ink); }
+    .ed-takeaways__body p { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 400; letter-spacing: 0; color: var(--ink); }
     .ed-takeaways__body strong { font-weight: 700; }
 
     /* ── Research section ── */
-    .ck-section-label { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.3em; }
-    .ck-step-heading { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.3em; }
+    .ck-section-label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ck-step-heading { font-family: var(--font-body); font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: 700; letter-spacing: 0; }
     .ck-step-header { display: flex; flex-direction: column; gap: 10px; }
     .ck-step-header .methodology__body { margin-top: 22px; }
-    .ck-audit-card__title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--cooking); }
-    .ck-audit-card__body { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--muted-2); }
-    .ck-audit-card__refs { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); margin-top: 4px; }
+    .ck-audit-card__title { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0; color: var(--cooking); }
+    .ck-audit-card__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); }
+    .ck-audit-card__refs { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
     .ck-hmw-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
     .ck-hmw-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 140px; }
 
@@ -232,7 +232,7 @@
       /* Winning frame appears first (leftmost) on mobile */
       .ck-frame-card--winner { order: -1; }
       /* Scale down frame title slightly for compact cards */
-      .ck-frame-title { font-size: 14px; }
+      .ck-frame-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; }
 
       /* HMW 3-col → single col */
       .ck-hmw-grid { grid-template-columns: 1fr; }
@@ -263,7 +263,7 @@
       .ck-stats-inner { flex-direction: column; }
       .ck-stat-item { align-items: flex-start; padding: 24px 0; }
       .ck-stat-label { text-align: left; }
-      .ck-stat-num { font-size: 44px; }
+      .ck-stat-num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
       .ck-stat-item--bordered {
         border-left: none;
         border-top: 1px solid rgba(193,98,47,0.2);
@@ -280,7 +280,7 @@
       .ed-spine { display: none; }
 
       /* Hero stat → smaller */
-      .ed-hero-stat__num { font-size: 52px; }
+      .ed-hero-stat__num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
 
       /* Photo collage: absolute positions break at mobile widths → 2×2 grid */
       .ck-photo-grid {
@@ -302,23 +302,24 @@
 
       /* Swipe hint — visible on mobile only */
       .ck-swipe-hint {
-        display: block;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 11px;
+        font-family: var(--font-body);
+        font-size: var(--text-small-size);
+        line-height: var(--text-small-lh);
         font-weight: 500;
+        letter-spacing: 0;
+        display: block;
         color: var(--muted);
         text-align: center;
-        letter-spacing: 0.04em;
         margin-top: 2px;
       }
     }
-    .ck-hmw-card__body { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--ink); flex: 1; }
-    .ck-hmw-card__attr { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); padding-top: 8px; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-hmw-card__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); flex: 1; }
+    .ck-hmw-card__attr { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); padding-top: 8px; border-top: 0.5px solid rgba(0,0,0,0.07); }
     .ck-themes { display: flex; flex-direction: column; gap: 32px; }
     .ck-theme { border-left: 3px solid var(--cooking); padding-left: 13px; display: flex; flex-direction: column; gap: 12px; }
-    .ck-theme__label { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: var(--cooking); }
+    .ck-theme__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--cooking); }
     .ck-theme__items { display: flex; flex-direction: column; }
-    .ck-theme__item { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5em; color: var(--muted-2); padding: 8px 0; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-theme__item { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); padding: 8px 0; border-top: 0.5px solid rgba(0,0,0,0.07); }
     .ck-theme__item:first-child { border-top: none; padding-top: 0; }
 
     /* ── Background photo collage ── */
@@ -336,9 +337,9 @@
     .ck-reframe__img img { width: 100%; height: auto; display: block; }
     .ck-reframe__card { flex: 1; background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 22px; }
     .ck-reframe__header { display: flex; flex-direction: column; gap: 8px; }
-    .ck-reframe__tag { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
-    .ck-reframe__heading { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.3em; }
-    .ck-reframe__body { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6em; color: var(--ink); }
+    .ck-reframe__tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ck-reframe__heading { font-family: var(--font-heading); font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: 700; letter-spacing: -0.01em; }
+    .ck-reframe__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
 
     /* ── Problem band — content stack ── */
     .ck-problem-content { display: flex; flex-direction: column; gap: 28px; }
@@ -351,8 +352,8 @@
     .ck-stats-inner { max-width: 680px; margin: 0 auto; display: flex; flex-direction: row; }
     .ck-stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 25px; }
     .ck-stat-item--bordered { border-left: 2px solid var(--cooking); }
-    .ck-stat-num { font-family: 'Newsreader', serif; font-size: 62px; font-weight: 700; color: var(--cooking); letter-spacing: -0.04em; line-height: 1; }
-    .ck-stat-label { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.5em; color: var(--ink); text-align: center; max-width: 200px; }
+    .ck-stat-num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; color: var(--cooking); }
+    .ck-stat-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); text-align: center; max-width: 200px; }
 
     /* ── Mobile overrides (must come AFTER regular CSS to win the cascade) ── */
     @media (max-width: 809px) {
@@ -365,42 +366,47 @@
       .ck-stats-inner { flex-direction: column; }
       .ck-stat-item { align-items: flex-start; padding: 24px 0; }
       .ck-stat-label { text-align: left; max-width: none; }
-      .ck-stat-num { font-size: 44px; }
+      .ck-stat-num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
       .ck-stat-item--bordered { border-left: none; border-top: none; }
     }
+  
+    /* Problem quote: Karla Bold 28 per Figma V2 (not italic) */
+    .problem-band__quote { font-family: var(--font-body); font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: 700; letter-spacing: 0; }
+    .problem-band__quote em { font-style: normal; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Navigation -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="./index.html">Darren Chia</a>
-      <div class="site-header__links">
+      <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
         <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <nav class="sidebar-nav" id="sidebar-nav">
+  <nav class="sidebar-nav" id="sidebar-nav" aria-label="On this page">
     <div class="sidebar-track" id="sidebar-track">
       <div class="sidebar-track__fill" id="sidebar-fill"></div>
     </div>
-    <a href="#ck-overview"><span class="sidebar-node"></span><span class="sidebar-label">OVERVIEW</span></a>
-    <a href="#background"><span class="sidebar-node"></span><span class="sidebar-label">BACKGROUND</span></a>
-    <a href="#research"><span class="sidebar-node"></span><span class="sidebar-label">RESEARCH</span></a>
-    <a href="#testing"><span class="sidebar-node"></span><span class="sidebar-label">TESTING</span></a>
-    <a href="#solution"><span class="sidebar-node"></span><span class="sidebar-label">SOLUTION</span></a>
-    <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">TAKEAWAYS</span></a>
+    <a href="#ck-overview"><span class="sidebar-node"></span><span class="sidebar-label">Overview</span></a>
+    <a href="#background"><span class="sidebar-node"></span><span class="sidebar-label">Background</span></a>
+    <a href="#research"><span class="sidebar-node"></span><span class="sidebar-label">Research</span></a>
+    <a href="#testing"><span class="sidebar-node"></span><span class="sidebar-label">Testing</span></a>
+    <a href="#solution"><span class="sidebar-node"></span><span class="sidebar-label">Solution</span></a>
+    <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">Takeaways</span></a>
   </nav>
 
   <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
 
-  <div class="page-wrapper">
+  <main class="page-wrapper" id="main" tabindex="-1">
 
     <!-- Hero -->
     <div id="ck-hero"></div>
@@ -484,7 +490,7 @@
           <!-- Step 1: Design Audit -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">STEP 1 — DESIGN AUDIT</p>
+              <p class="ed-step-label">Step 1 — Design Audit</p>
               <h3 class="ck-step-heading" style="color: var(--cooking);">Mapped the existing landscape</h3>
               <p class="methodology__body" style="max-width: 680px;">Key patterns that informed our solution vocabulary</p>
             </div>
@@ -515,7 +521,7 @@
           <!-- Step 2: Individual HMWs -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">STEP 2 — INDIVIDUAL HMWs</p>
+              <p class="ed-step-label">Step 2 — Individual HMWs</p>
               <h3 class="ck-step-heading" style="color: var(--cooking);">Each teammate explored independently</h3>
               <p class="methodology__body" style="max-width: 680px;">A selection of HMW questions generated before the team converged</p>
               <p class="methodology__body" style="max-width: 680px;"><strong>Some Examples:</strong></p>
@@ -539,7 +545,7 @@
           <!-- Step 3: Clustered by Themes -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">STEP 3 — CLUSTERED BY THEMES</p>
+              <p class="ed-step-label">Step 3 — Clustered By Themes</p>
               <h3 class="ck-step-heading" style="color: var(--cooking);">Three root causes emerged</h3>
               <p class="methodology__body" style="max-width: 680px;">When we grouped by similarity, three distinct angles surfaced</p>
             </div>
@@ -581,7 +587,7 @@
       <div class="methodology__inner">
 
         <div class="methodology__header">
-          <p class="ed-step-label">REFRAME</p>
+          <p class="ed-step-label">Reframe</p>
           <h2 class="methodology__heading">Three Reframes</h2>
         </div>
 
@@ -729,32 +735,32 @@
               <p class="ck-frame-eyebrow">Frame 1</p>
               <p class="ck-frame-title">Mindset</p>
               <p class="ck-frame-tagline">Get rid of all-or-nothing thinking</p>
-              <div class="ck-frame-tags">
-                <span class="ck-frame-tag ck-frame-tag--off">Flexibility</span>
-                <span class="ck-frame-tag ck-frame-tag--on">Pacing</span>
-                <span class="ck-frame-tag ck-frame-tag--off">Low-stakes</span>
-              </div>
+              <ul class="ck-frame-tags tag-list" role="list">
+                <li class="ck-frame-tag ck-frame-tag--off">Flexibility</li>
+                <li class="ck-frame-tag ck-frame-tag--on">Pacing</li>
+                <li class="ck-frame-tag ck-frame-tag--off">Low-stakes</li>
+              </ul>
             </div>
             <div class="ck-frame-card ck-frame-card--winner">
               <p class="ck-frame-eyebrow">Frame 2</p>
               <span class="ck-frame-badge">winning frame</span>
               <p class="ck-frame-title">Environment</p>
               <p class="ck-frame-tagline">You don't need a fancy kitchen</p>
-              <div class="ck-frame-tags">
-                <span class="ck-frame-tag ck-frame-tag--on">Flexibility</span>
-                <span class="ck-frame-tag ck-frame-tag--on">Pacing</span>
-                <span class="ck-frame-tag ck-frame-tag--on">Low-stakes</span>
-              </div>
+              <ul class="ck-frame-tags tag-list" role="list">
+                <li class="ck-frame-tag ck-frame-tag--on">Flexibility</li>
+                <li class="ck-frame-tag ck-frame-tag--on">Pacing</li>
+                <li class="ck-frame-tag ck-frame-tag--on">Low-stakes</li>
+              </ul>
             </div>
             <div class="ck-frame-card">
               <p class="ck-frame-eyebrow">Frame 3</p>
               <p class="ck-frame-title">Identity</p>
               <p class="ck-frame-tagline">I'm not a cook</p>
-              <div class="ck-frame-tags">
-                <span class="ck-frame-tag ck-frame-tag--off">Flexibility</span>
-                <span class="ck-frame-tag ck-frame-tag--off">Pacing</span>
-                <span class="ck-frame-tag ck-frame-tag--on">Low-stakes</span>
-              </div>
+              <ul class="ck-frame-tags tag-list" role="list">
+                <li class="ck-frame-tag ck-frame-tag--off">Flexibility</li>
+                <li class="ck-frame-tag ck-frame-tag--off">Pacing</li>
+                <li class="ck-frame-tag ck-frame-tag--on">Low-stakes</li>
+              </ul>
             </div>
           </div>
 
@@ -920,7 +926,7 @@
       </div>
     </section>
 
-  </div><!-- close .page-wrapper -->
+  </main><!-- close .page-wrapper -->
 
   <div id="footer-placeholder"></div>
 
