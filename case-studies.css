@@ -559,7 +559,7 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 13px;
   font-weight: 500;
-  color: #71717B;
+  color: #6F6F6F;
   letter-spacing: 0.02em;
 }
 
@@ -947,7 +947,7 @@
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14px;
   font-weight: 700;
-  color: #71717B;
+  color: #6F6F6F;
 }
 
 .synthesis__insight-heading {
@@ -1050,13 +1050,13 @@
 .gt-reveal { margin-bottom: 80px; }
 .gt-reveal-lbl { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #2d6a4f; margin-bottom: 10px; }
 .gt-reveal-title { font-family: 'Newsreader', serif; font-weight: 700; font-size: 24px; color: #1A1A18; margin-bottom: 4px; line-height: 1.3; }
-.gt-reveal-sub { font-size: 13px; color: #71717B; margin-bottom: 24px; }
+.gt-reveal-sub { font-size: 13px; color: #6F6F6F; margin-bottom: 24px; }
 .gt-spreads { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
 .gt-spread img { width: 100%; height: auto; display: block; }
 .gt-pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .gt-pill { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; padding: 3px 10px; border-radius: 20px; background: #E6F1FB; color: #0C447C; }
 .gt-spine-section { margin-bottom: 80px; }
-.gt-spine-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #71717B; margin-bottom: 28px; }
+.gt-spine-label { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #6F6F6F; margin-bottom: 28px; }
 .gt-spine-wrap { position: relative; }
 .gt-spine-line { position: absolute; left: 50%; top: 0; width: 1px; background: rgba(45,106,79,0.3); transform: translateX(-50%); height: 0; transition: height 1000ms cubic-bezier(0,0,0,1); }
 .gt-spine-line.gt-visible { height: 100%; }
@@ -1076,9 +1076,9 @@
 .gt-mock { border-radius: 6px; background: #F7F4EF; display: flex; justify-content: center; padding: 8px; }
 .gt-mock img { width: 85%; height: auto; display: block; border: 0.5px solid rgba(45,106,79,0.15); border-radius: 4px; }
 .gt-why { margin-bottom: 64px; padding: 18px 22px; background: #F7F4EF; border-radius: 6px; }
-.gt-why-lbl { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #71717B; margin-bottom: 10px; }
+.gt-why-lbl { font-family: 'IBM Plex Sans', sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: #6F6F6F; margin-bottom: 10px; }
 .gt-why-item { font-size: 13px; color: #1A1A18; line-height: 1.7; padding: 0 0 0 14px; position: relative; }
-.gt-why-item::before { content: '—'; position: absolute; left: 0; color: #71717B; }
+.gt-why-item::before { content: '—'; position: absolute; left: 0; color: #6F6F6F; }
 .gt-closing { text-align: center; padding: 8px 0 0; }
 .gt-closing-line { font-family: 'Newsreader', serif; font-weight: 600; font-style: italic; font-size: 17px; line-height: 1.6; color: #1A1A18; }
 
