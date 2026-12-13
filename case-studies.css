@@ -316,7 +316,7 @@
 .context__client {
   border-top: 3px solid #2f7848;
   border-bottom: 3px solid #2f7848;
-  padding: 45px;
+  padding: 48px 45px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -691,11 +691,11 @@
 }
 
 .findings__macro-card--1 {
-  padding: 11px 30px;
+  padding: 13px 32px;
 }
 
 .findings__macro-card--2 {
-  padding: 30px;
+  padding: 32px;
 }
 
 .findings__macro-card-tag {
@@ -961,6 +961,21 @@
 }
 
 /* HMW columns */
+.synthesis__questions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.synthesis__hmw-intro {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
 .synthesis__hmw {
   display: flex;
   flex-direction: row;
@@ -1143,7 +1158,7 @@
 .gt-spread img { width: 100%; height: auto; display: block; }
 .gt-pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .gt-pill { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: #E6F1FB; color: #0C447C; }
-.gt-spine-section { margin-bottom: 80px; }
+.gt-spine-section { margin-bottom: 56px; }
 .gt-spine-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6F6F6F; margin-bottom: 28px; }
 .gt-spine-wrap { position: relative; }
 .gt-spine-line { position: absolute; left: 50%; top: 0; width: 1px; background: rgba(45,106,79,0.3); transform: translateX(-50%); height: 0; transition: height 1000ms cubic-bezier(0,0,0,1); }
@@ -1225,13 +1240,21 @@
 
 .context__client { margin-top: 80px; }
 .methodology__text { margin-top: 80px; }
-.findings__macro-wrap { margin-top: 80px; }
-.findings__portraits { margin-top: 80px; }
-.findings__leaders { margin-top: 80px; }
-.findings__survey { margin-top: 80px; }
+/* Findings: 128 between groups, 64 inside a group (48 gap + margin) */
+.findings__constraint + .findings__divider,
+.findings__macro-wrap + .findings__divider,
+.findings__core-insight + .findings__divider { margin-top: 80px; }
+.findings__macro-wrap { margin-top: 16px; }
+.findings__portraits { margin-top: 16px; }
+.findings__leaders { margin-top: 16px; }
+.findings__core-insight { margin-top: 16px; }
+.findings__survey { margin-top: 16px; }
+/* Synthesis intro: 62 between header, paragraph and questions */
+.synthesis__body,
+.synthesis__questions { margin-top: 14px; }
 .synthesis__insight-1 { margin-top: 80px; }
 .synthesis__insight-2 { margin-top: 80px; }
-.gt-container { margin-top: 32px; }
+.gt-container { margin-top: 72px; }
 
 
 /* ── Mobile ── */
@@ -1289,6 +1312,11 @@
   .findings__macro-wrap { margin-top: 48px; }
   .findings__portraits { margin-top: 48px; }
   .findings__leaders   { margin-top: 48px; }
+  .findings__core-insight { margin-top: 0; }
+  .findings__constraint + .findings__divider,
+  .findings__macro-wrap + .findings__divider,
+  .findings__core-insight + .findings__divider { margin-top: 48px; }
+  .synthesis__body, .synthesis__questions { margin-top: 0; }
   .findings__survey    { margin-top: 48px; }
   .synthesis__insight-1 { margin-top: 48px; }
   .synthesis__insight-2 { margin-top: 48px; }
