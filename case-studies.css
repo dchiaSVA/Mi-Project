@@ -1241,3 +1241,115 @@
   /* Insight images — show image first, text block below */
   .synthesis__insight-1 .img-block { order: -1; }
 }
+
+
+/* ── Section rhythm (desktop) — 150px top/bottom on every content section, per Figma Portfolio V2 ── */
+
+@media (min-width: 810px) {
+  .page-wrapper > .overview {
+    margin-bottom: 0 !important;
+    padding-bottom: 150px;
+  }
+
+  .page-wrapper > section:not(.hero):not(.overview),
+  .page-wrapper > .pull-quote-band,
+  .page-wrapper > .problem-band,
+  .page-wrapper > .ck-band {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 150px;
+    padding-bottom: 150px;
+  }
+}
+
+
+/* ── Full-width warm band (Figma V2: GreenThumb Findings + Solution, Edily Context + Quant Research) ── */
+
+.cs-band {
+  background: #f7f4ed;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (max-width: 809px) {
+  .cs-band {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* ── GreenThumb: Summarizing Findings card ── */
+
+.findings__summary {
+  margin-top: 80px; /* + 48px .findings__inner gap = 128 */
+  background: #faf7f2;
+  border-radius: 28px;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 55px;
+}
+
+.findings__summary-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 31px;
+  color: #080821;
+}
+
+.findings__summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.findings__summary-item {
+  display: flex;
+  gap: 15px;
+}
+
+.findings__summary-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.04em;
+  color: var(--forest);
+  flex-shrink: 0;
+}
+
+.findings__summary-text {
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.findings__summary-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  color: var(--ink);
+}
+
+.findings__summary-body {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28.8px;
+  color: var(--ink);
+}
+
+@media (max-width: 809px) {
+  .findings__summary { margin-top: 16px; padding: 28px; gap: 32px; }
+  .findings__summary-list { gap: 32px; }
+  .findings__summary-num { font-size: 28px; }
+  .findings__summary-text { padding-left: 8px; }
+}
