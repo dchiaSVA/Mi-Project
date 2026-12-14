@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GreenThumb — Darren Chia</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=EB+Garamond:ital,wght@0,500;0,700;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./base.css">
   <link rel="stylesheet" href="./components.css">
   <link rel="stylesheet" href="./case-studies.css">
@@ -17,8 +17,15 @@
     .ck-themes { display: flex; flex-direction: column; gap: 32px; }
     .ck-theme { border-left: 3px solid var(--forest); padding-left: 16px; display: flex; flex-direction: column; gap: 12px; }
     .ck-theme__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--forest); }
-    .overview__lead { font-family: var(--font-body); }
-    .hero__title    { font-weight: 600; }
+    /* Top section (Figma Portfolio V2 GreenThumb revamp): hero text, then mockup band, then ruled meta row */
+    .hero { margin-bottom: 70px; }
+    .gt-mockup-band { width: 100vw; margin-left: calc(-50vw + 50%); background: #f7f4ed; padding: 50px 20px; }
+    .gt-mockup-band .hero__image { width: 100%; max-width: 920px; height: auto; aspect-ratio: auto; object-fit: contain; margin: 0 auto; }
+    .gt-meta { max-width: 880px; margin: 70px auto 80px; padding: 20px 0 45px; border-top: 1px solid rgba(0, 0, 0, 0.12); border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
+    @media (max-width: 809px) {
+      .gt-mockup-band { padding: 16px 0; }
+      .gt-meta { margin: 48px auto 56px; padding: 20px 0 32px; }
+    }
 </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -57,7 +64,10 @@
     <!-- Section 2 -->
     <div id="cs-hero"></div>
     <!-- Section 3 -->
-    <div id="cs-hero-image"></div>
+    <div class="gt-mockup-band">
+      <img class="hero__image" src="./images/gt-hero-mockups.webp" alt="The GreenThumb pamphlet, opened flat: the inside spread above the outside spread" width="920" height="650">
+    </div>
+    <div id="cs-meta"></div>
     <!-- Section 4 -->
     <div id="cs-overview"></div>
     <!-- Section 5 -->
@@ -107,8 +117,11 @@
           <span class="problem-band__label">Problem Statement</span>
           <h2 id="problem-heading" class="problem-band__heading">Challenge</h2>
         </div>
+        <div class="problem-band__content">
         <p class="problem-band__quote">"Recruitment is one of our biggest challenges because our scope is citywide. We keep it as accessible as possible: no portal, no minimum hours, no prior experience."</p>
+        <span class="problem-band__divider" aria-hidden="true"></span>
         <p class="problem-band__body">GreenThumb connects and supports gardens without running them, so each one is shaped by its own neighborhood, leaders, and capacity. That independence is good for the gardens. For volunteers it can be confusing, since joining in looks different everywhere, and after a first visit it's often unclear what to do next or how to come back.</p>
+        </div>
       </div>
     </section>
     <!-- Section 8 -->
@@ -494,8 +507,12 @@
 <script src="./components/templates.js"></script>
 <script>
   document.getElementById('cs-hero').outerHTML = Components.renderHero({
-    title:    `GreenThumb: Scaling Belonging Across NYC Gardens`,
-    subtitle: `Service Design Case Study`,
+    title:    `GreenThumb: Scaling Volunteer Longevity Across NYC`,
+    subtitle: `Service Design Case Study`
+  });
+
+  document.getElementById('cs-meta').outerHTML = Components.renderMeta({
+    className: 'gt-meta',
     meta: [
       { label: `Duration`, values: [`8 Weeks`] },
       { label: `Team`,     values: [`Kathy Choi`, `Phil Cote`, `Darren Chia`] },
@@ -504,14 +521,8 @@
     ]
   });
 
-  document.getElementById('cs-hero-image').outerHTML = Components.renderHeroImage({
-    src: `./images/gt-hero-opt.webp`,
-    alt: `GreenThumb hero`
-  });
-
   document.getElementById('cs-overview').outerHTML = Components.renderOverview({
     id: 'cs-overview',
-    lead: `<strong>People were willing to try a GreenThumb garden.</strong> What they didn't get after that first visit was a clear reason or way to come back, which is what our take-home pamphlet is meant to give them.`,
     cols: [
       { heading: `Problem`,  body: `GreenThumb supports 550+ independently run NYC gardens. Every garden works differently, which makes it hard to keep volunteers committed.` },
       { heading: `Approach`, body: `We interviewed GreenThumb staff and garden leaders, joined a garden workday, and surveyed volunteers to see how GreenThumb's goals play out on the ground.` },

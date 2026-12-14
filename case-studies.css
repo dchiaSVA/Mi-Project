@@ -1,7 +1,7 @@
 /* ── Top Nav ── */
 
 .site-header {
-  background: transparent;
+  background: var(--paper);
 }
 
 /* ── Sidebar Nav ── */
@@ -199,7 +199,7 @@
 }
 
 .overview__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   padding: 12px 0;
 }
@@ -270,7 +270,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3-size);
   line-height: var(--text-h3-lh);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--forest);
   text-align: center;
@@ -283,7 +283,7 @@
 }
 
 .context__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -316,7 +316,7 @@
 }
 
 .context__photo {
-  width: 680px;
+  width: 710px;
   height: auto;
   display: block;
 }
@@ -485,12 +485,25 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3-size);
   line-height: var(--text-h3-lh);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
-  border-left: 2px solid white;
-  border-right: 2px solid white;
-  padding: 20px;
+  padding: 20px 0 0;
   color: white;
+  text-align: left;
+}
+
+/* Quote, short divider, then body (Figma V2 problem band) */
+.problem-band__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.problem-band__divider {
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--paper);
+  margin: 50px auto;
 }
 
 .problem-band__body {
@@ -500,7 +513,7 @@
   font-weight: 400;
   letter-spacing: 0;
   color: white;
-  text-align: center;
+  text-align: left;
 }
 
 /* ── Methodology ── */
@@ -510,7 +523,7 @@
 }
 
 .methodology__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -581,7 +594,7 @@
 }
 
 .findings__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -951,7 +964,7 @@
 }
 
 .synthesis__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1049,7 +1062,7 @@
   flex-direction: row;
   gap: 66px;
   align-items: flex-start;
-  width: 680px;
+  width: 710px;
 }
 
 .synthesis__insight-2 {
@@ -1116,7 +1129,7 @@
 }
 
 .solution__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1175,7 +1188,7 @@
 /* ── GT Pamphlet Component ── */
 
 .gt-container { container-type: inline-size; container-name: gt; }
-.gt-wrap { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; background: #FAF7F2; color: #1A1A18; max-width: 680px; margin: 0 auto; padding: 40px 0 0; }
+.gt-wrap { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; background: #FAF7F2; color: #1A1A18; max-width: 710px; margin: 0 auto; padding: 40px 0 0; }
 .gt-fade { opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.22,1,0.36,1), transform 700ms cubic-bezier(0.22,1,0.36,1); }
 .gt-fade.gt-visible { opacity: 1; transform: translateY(0); }
 .gt-d1 { transition-delay: 80ms; }
@@ -1236,7 +1249,7 @@
 }
 
 .next-steps__inner {
-  max-width: 680px;
+  max-width: 710px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1356,7 +1369,7 @@
   /* Overview lead — slightly smaller */
 
   /* Pull quote band text */
-  .pull-quote-band__text { font-family: var(--font-heading); font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: 700; letter-spacing: -0.01em; }
+  .pull-quote-band__text { font-family: var(--font-heading); font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: 500; letter-spacing: -0.01em; }
 
   /* $10K stat row — stack number above label so they don't collide */
   .findings__stat-row { flex-direction: column; gap: 4px; }

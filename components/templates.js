@@ -7,10 +7,28 @@ window.Components = {
    * data: {
    *   title:    string,
    *   subtitle: string,
-   *   meta: [{ label: string, values: string[] }]
+   *   meta: [{ label: string, values: string[] }]  (optional; leave out and use renderMeta to place it elsewhere)
    * }
    */
   renderHero: function (data) {
+    return (
+      '<section class="hero" aria-labelledby="cs-title">' +
+        '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
+        '<h1 class="hero__title" id="cs-title">' + data.title + '</h1>' +
+        '<p class="hero__subtitle">' + data.subtitle + '</p>' +
+        (data.meta ? Components.renderMeta({ meta: data.meta }) : '') +
+      '</section>'
+    );
+  },
+
+  /**
+   * renderMeta(data)
+   * data: {
+   *   meta: [{ label: string, values: string[] }],
+   *   className: string  (optional extra class)
+   * }
+   */
+  renderMeta: function (data) {
     var metaCols = data.meta.map(function (col) {
       var values = col.values.map(function (v) {
         return '<dd class="hero__meta-value">' + v + '</dd>';
@@ -23,14 +41,8 @@ window.Components = {
       );
     }).join('');
 
-    return (
-      '<section class="hero" aria-labelledby="cs-title">' +
-        '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
-        '<h1 class="hero__title" id="cs-title">' + data.title + '</h1>' +
-        '<p class="hero__subtitle">' + data.subtitle + '</p>' +
-        '<dl class="hero__meta">' + metaCols + '</dl>' +
-      '</section>'
-    );
+    var cls = 'hero__meta' + (data.className ? ' ' + data.className : '');
+    return '<dl class="' + cls + '">' + metaCols + '</dl>';
   },
 
   /**

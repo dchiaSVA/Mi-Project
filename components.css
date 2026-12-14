@@ -6,6 +6,7 @@
   z-index: 100;
   width: 100%;
   background: var(--paper);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.12);
 }
 
 .site-header__inner {
