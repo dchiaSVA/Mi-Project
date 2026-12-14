@@ -148,6 +148,52 @@ main:focus {
   outline: none;
 }
 
+/* Arrow-key reading (components/arrow-nav.js): the text you're on gets a
+   white wash (a touch lighter than the page) and a short orange mark in the left margin, like a pencil
+   tick beside a line. Quieter than the ring, which stays for links/buttons. */
+[data-kb-reading] {
+  --kb-mark: var(--orange);
+  --kb-wash: #FFFFFF;   /* lighter than the page, so every text color gains contrast */
+  outline: none;
+}
+.problem-band [data-kb-reading] {
+  --kb-mark: currentColor;
+  --kb-wash: color-mix(in srgb, currentColor 7%, transparent);
+}
+[data-kb-reading]:not([data-kb-flat]) {
+  position: relative;
+  isolation: isolate;
+}
+[data-kb-reading]:not([data-kb-flat])::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0 -4px -14px;
+  z-index: -1;
+  background:
+    linear-gradient(var(--kb-mark), var(--kb-mark)) left center / 2px 100% no-repeat,
+    var(--kb-wash);
+  pointer-events: none;
+  animation: kb-mark-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Already uses ::before, or is positioned: same wash, no margin mark */
+[data-kb-reading][data-kb-flat] {
+  background-color: var(--kb-wash);
+  box-shadow: 0 0 0 6px var(--kb-wash);
+}
+img[data-kb-reading] {
+  outline: 2px solid color-mix(in srgb, var(--orange) 45%, transparent);
+  outline-offset: 6px;
+  background: none;
+  box-shadow: none;
+}
+@keyframes kb-mark-in {
+  from { opacity: 0; background-size: 2px 30%, auto; }
+  to   { opacity: 1; background-size: 2px 100%, auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-kb-reading]::before { animation: none; }
+}
+
 /* Lists used for tag/pill groups keep their original look */
 .tag-list {
   list-style: none;

@@ -8,6 +8,7 @@
   script.onload = function () {
     document.documentElement.style.scrollBehavior = 'auto';
     var lenis = new Lenis({ lerp: 0.15 });
+    window.__lenis = lenis;   // arrow-nav.js scrolls through it so the glide matches
     if (window.gsap) {
       // Run Lenis on GSAP's clock so scroll-linked animations never lag behind the scroll
       if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
@@ -51,6 +52,15 @@
   }, { passive: true });
   window.addEventListener('resize', check);
   check();
+})();
+
+
+/* ── Arrow-key reading (components/arrow-nav.js) ── */
+
+(function () {
+  var s = document.createElement('script');
+  s.src = './components/arrow-nav.js';
+  document.head.appendChild(s);
 })();
 
 
