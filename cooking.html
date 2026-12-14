@@ -283,14 +283,16 @@
       .ed-hero-stat__num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
 
       /* Photo collage: absolute positions break at mobile widths → 2×2 grid */
-      .ck-photo-grid {
+      main .ck-photo-grid { /* "main" lifts it above the desktop 566px height rule further down */
         position: relative;
         height: auto;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
-      .ck-photo-grid__img {
+      /* :nth-child(n) lifts specificity above the desktop per-photo rules,
+         which come later in the file and used to win (page scrolled sideways) */
+      .ck-photo-grid > .ck-photo-grid__img:nth-child(n) {
         position: static;
         width: 100%;
         height: 150px;
@@ -387,7 +389,7 @@
       <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
-        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
+        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect<span class="sr-only"> (opens in new tab)</span></a>
       </nav>
     </div>
   </header>
@@ -404,7 +406,7 @@
     <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">Takeaways</span></a>
   </nav>
 
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" tabindex="-1" aria-hidden="true">↑</button>
 
   <main class="page-wrapper" id="main" tabindex="-1">
 
@@ -421,23 +423,25 @@
     <div class="ck-band ck-stats-band">
       <div class="ck-stats-inner">
         <div class="ck-stat-item">
-          <span class="ck-stat-num">1 in 5</span>
-          <p class="ck-stat-label">adults skip cooking after work because they're too exhausted.</p>
+          <p class="sr-only">1 in 5 adults skip cooking after work because they're too exhausted.</p>
+          <span class="ck-stat-num" aria-hidden="true">1 in 5</span>
+          <p class="ck-stat-label" aria-hidden="true">adults skip cooking after work because they're too exhausted.</p>
         </div>
         <div class="ck-stat-item ck-stat-item--bordered">
-          <span class="ck-stat-num">64%</span>
-          <p class="ck-stat-label">of Americans say prep time is their biggest barrier to eating nutritiously.</p>
+          <p class="sr-only">64% of Americans say prep time is their biggest barrier to eating nutritiously.</p>
+          <span class="ck-stat-num" aria-hidden="true">64%</span>
+          <p class="ck-stat-label" aria-hidden="true">of Americans say prep time is their biggest barrier to eating nutritiously.</p>
         </div>
       </div>
     </div>
 
     <!-- Background -->
-    <section class="context" id="background">
+    <section class="context" id="background" aria-labelledby="background-heading">
       <div class="context__inner">
 
         <div class="context__header">
           <p class="context__label" style="color: var(--cooking);">Background</p>
-          <h2 class="context__heading">We're not very healthy….</h2>
+          <h2 id="background-heading" class="context__heading">We're not very healthy….</h2>
         </div>
 
         <div class="context__body">
@@ -460,11 +464,11 @@
     </section>
 
     <!-- Problem band -->
-    <section class="problem-band" id="problem">
+    <section class="problem-band" id="problem" aria-labelledby="problem-heading">
       <div class="problem-band__inner">
         <div class="problem-band__header">
           <p class="problem-band__label">Problem Statement</p>
-          <h2 class="problem-band__heading">The Paradox that keeps us stuck</h2>
+          <h2 id="problem-heading" class="problem-band__heading">The Paradox that keeps us stuck</h2>
         </div>
         <div class="ck-problem-content">
           <div class="problem-band__quote">
@@ -476,12 +480,12 @@
     </section>
 
     <!-- Research -->
-    <section class="methodology" id="research">
+    <section class="methodology" id="research" aria-labelledby="research-heading">
       <div class="methodology__inner">
 
         <div class="methodology__header">
           <p class="ck-section-label" style="color: var(--cooking);">Research</p>
-          <h2 class="methodology__heading">What currently exists?</h2>
+          <h2 id="research-heading" class="methodology__heading">What currently exists?</h2>
         </div>
 
         <div class="ed-steps">
@@ -489,28 +493,28 @@
           <!-- Step 1: Design Audit -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">Step 1 — Design Audit</p>
-              <h3 class="ck-step-heading" style="color: var(--cooking);">Mapped the existing landscape</h3>
+              <p class="ed-step-label" aria-hidden="true">Step 1 — Design Audit</p>
+              <h3 class="ck-step-heading" style="color: var(--cooking);"><span class="sr-only">Step 1 — Design Audit: </span>Mapped the existing landscape</h3>
               <p class="methodology__body" style="max-width: 680px;">Patterns we noticed in existing apps</p>
             </div>
             <div class="ed-features-grid">
               <div class="ed-card">
-                <span class="ck-audit-card__title">Convenience wins</span>
+                <h4 class="ck-audit-card__title">Convenience wins</h4>
                 <p class="ck-audit-card__body">Fast food apps are built to be easy. The marketing is aggressive and ordering takes almost no effort.</p>
                 <span class="ck-audit-card__refs">McDonald's, Uber Eats, DoorDash</span>
               </div>
               <div class="ed-card">
-                <span class="ck-audit-card__title">Social incentives work</span>
+                <h4 class="ck-audit-card__title">Social incentives work</h4>
                 <p class="ck-audit-card__body">Recime and cookware communities keep people engaged through shared experiences.</p>
                 <span class="ck-audit-card__refs">Recime, Instant Pot Community</span>
               </div>
               <div class="ed-card">
-                <span class="ck-audit-card__title">Onboarding matters</span>
+                <h4 class="ck-audit-card__title">Onboarding matters</h4>
                 <p class="ck-audit-card__body">HelloFresh, Hungryroot and MyFitnessPal win people over with onboarding that feels encouraging instead of intimidating.</p>
                 <span class="ck-audit-card__refs">HelloFresh, Hungryroot, MyFitnessPal</span>
               </div>
               <div class="ed-card">
-                <span class="ck-audit-card__title">Reduce friction</span>
+                <h4 class="ck-audit-card__title">Reduce friction</h4>
                 <p class="ck-audit-card__body">Utility features like AI, scanning and recipe import cut out repetitive steps.</p>
                 <span class="ck-audit-card__refs">Yummly, Cronometer, Samsung Food</span>
               </div>
@@ -520,8 +524,8 @@
           <!-- Step 2: Individual HMWs -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">Step 2 — Individual HMWs</p>
-              <h3 class="ck-step-heading" style="color: var(--cooking);">Each teammate explored independently</h3>
+              <p class="ed-step-label" aria-hidden="true">Step 2 — Individual HMWs</p>
+              <h3 class="ck-step-heading" style="color: var(--cooking);"><span class="sr-only">Step 2 — Individual HMWs: </span>Each teammate explored independently</h3>
               <p class="methodology__body" style="max-width: 680px;">Some of the HMW questions we each wrote before coming together</p>
               <p class="methodology__body" style="max-width: 680px;"><strong>Some Examples:</strong></p>
             </div>
@@ -544,13 +548,13 @@
           <!-- Step 3: Clustered by Themes -->
           <div class="ed-step">
             <div class="ck-step-header">
-              <p class="ed-step-label">Step 3 — Clustered By Themes</p>
-              <h3 class="ck-step-heading" style="color: var(--cooking);">Three root causes emerged</h3>
+              <p class="ed-step-label" aria-hidden="true">Step 3 — Clustered By Themes</p>
+              <h3 class="ck-step-heading" style="color: var(--cooking);"><span class="sr-only">Step 3 — Clustered By Themes: </span>Three root causes emerged</h3>
               <p class="methodology__body" style="max-width: 680px;">Grouping them by similarity gave us three angles</p>
             </div>
             <div class="ck-themes">
               <div class="ck-theme">
-                <span class="ck-theme__label">Mindset</span>
+                <h4 class="ck-theme__label">Mindset</h4>
                 <div class="ck-theme__items">
                   <p class="ck-theme__item">HMW make breaking habits less intimidating?</p>
                   <p class="ck-theme__item">HMW incorporate low-stakes meals into busy lives?</p>
@@ -558,7 +562,7 @@
                 </div>
               </div>
               <div class="ck-theme">
-                <span class="ck-theme__label">Environment</span>
+                <h4 class="ck-theme__label">Environment</h4>
                 <div class="ck-theme__items">
                   <p class="ck-theme__item">HMW make cooking easier for people who are not fully equipped?</p>
                   <p class="ck-theme__item">HMW make cooking accessible for dorm students and small kitchens?</p>
@@ -566,7 +570,7 @@
                 </div>
               </div>
               <div class="ck-theme">
-                <span class="ck-theme__label">Identity</span>
+                <h4 class="ck-theme__label">Identity</h4>
                 <div class="ck-theme__items">
                   <p class="ck-theme__item">HMW help people who don't identify as "a cook" eat healthier?</p>
                   <p class="ck-theme__item">HMW make eating well feel less like a chore for people who live alone?</p>
@@ -582,12 +586,12 @@
     </section>
 
     <!-- Reframes -->
-    <section class="findings ck-band" id="reframes">
+    <section class="findings ck-band" id="reframes" aria-labelledby="reframes-heading">
       <div class="methodology__inner">
 
         <div class="methodology__header">
           <p class="ed-step-label">Reframe</p>
-          <h2 class="methodology__heading">Three Reframes</h2>
+          <h2 id="reframes-heading" class="methodology__heading">Three Reframes</h2>
         </div>
 
         <div class="content-inner">
@@ -644,16 +648,16 @@
     </section>
 
     <!-- Testing -->
-    <section class="synthesis" id="testing">
+    <section class="synthesis" id="testing" aria-labelledby="testing-heading">
       <div class="synthesis__inner">
 
         <div class="synthesis__header">
           <p class="ck-section-label" style="color: var(--cooking);">Reframe</p>
-          <h2 class="synthesis__heading">Frame Validation</h2>
+          <h2 id="testing-heading" class="synthesis__heading">Frame Validation</h2>
         </div>
 
         <div class="methodology__body">
-          <p><strong>We showed all three frames to 10 participants. For each one, they rated their gut reaction and voted on how well it matched their own life. Then they dot-voted across all three.</p>
+          <p><strong>We showed all three frames to 10 participants. For each one, they rated their gut reaction and voted on how well it matched their own life. Then they dot-voted across all three.</strong></p>
           <p>When we grouped the feedback, it didn't matter which frame people had been talking about. The same patterns kept coming up, and each one became a design principle:</p>
         </div>
 
@@ -662,8 +666,8 @@
 
           <div class="ck-spine-row">
             <div class="ck-finding-card ck-finding-card--hi">
-              <p class="ck-finding-tag">Finding 1</p>
-              <p class="ck-finding-title">Variability</p>
+              <p class="ck-finding-tag" aria-hidden="true">Finding 1</p>
+              <h3 class="ck-finding-title"><span class="sr-only">Finding 1: </span>Variability</h3>
               <p class="ck-finding-body">People's kitchens, tools and ingredients keep changing. Even people who want to cook end up stuck.</p>
               <p class="ck-finding-quote">"I moved a lot so the condition of the kitchen I could have were always changing."</p>
             </div>
@@ -672,16 +676,16 @@
               <div class="ck-spine-line"></div>
             </div>
             <div class="ck-principle-card">
-              <span class="ed-pill">Principle 1</span>
-              <p class="ck-principle-title">Flexibility</p>
+              <span class="ed-pill" aria-hidden="true">Principle 1</span>
+              <h4 class="ck-principle-title"><span class="sr-only">Principle 1: </span>Flexibility</h4>
               <p class="ck-principle-body">Offer more than one way to make the same meal, depending on what people actually have.</p>
             </div>
           </div>
 
           <div class="ck-spine-row">
             <div class="ck-finding-card ck-finding-card--hi">
-              <p class="ck-finding-tag">Finding 2</p>
-              <p class="ck-finding-title">Overwhelm</p>
+              <p class="ck-finding-tag" aria-hidden="true">Finding 2</p>
+              <h3 class="ck-finding-title"><span class="sr-only">Finding 2: </span>Overwhelm</h3>
               <p class="ck-finding-body">Mental overload was the biggest barrier. Recipes throw too much information and too many steps at people all at once.</p>
               <p class="ck-finding-quote">"I get overwhelmed trying to follow a recipe while managing heat, timing, and everything else."</p>
             </div>
@@ -690,16 +694,16 @@
               <div class="ck-spine-line"></div>
             </div>
             <div class="ck-principle-card">
-              <span class="ed-pill">Principle 2</span>
-              <p class="ck-principle-title">Pacing</p>
+              <span class="ed-pill" aria-hidden="true">Principle 2</span>
+              <h4 class="ck-principle-title"><span class="sr-only">Principle 2: </span>Pacing</h4>
               <p class="ck-principle-body">Help people with the things they can't control and give them room to breathe.</p>
             </div>
           </div>
 
           <div class="ck-spine-row">
             <div class="ck-finding-card">
-              <p class="ck-finding-tag ck-finding-tag--default">Finding 3</p>
-              <p class="ck-finding-title ck-finding-title--default">Pressure</p>
+              <p class="ck-finding-tag ck-finding-tag--default" aria-hidden="true">Finding 3</p>
+              <h3 class="ck-finding-title ck-finding-title--default"><span class="sr-only">Finding 3: </span>Pressure</h3>
               <p class="ck-finding-body">Cooking felt easier when mistakes didn't matter. Worrying about doing it "right" was what held people back.</p>
               <p class="ck-finding-quote">"I just want it to feel like it doesn't matter if I mess up - that's when I actually try."</p>
             </div>
@@ -708,8 +712,8 @@
               <div class="ck-spine-line"></div>
             </div>
             <div class="ck-principle-card">
-              <span class="ed-pill">Principle 3</span>
-              <p class="ck-principle-title">Low-stakes</p>
+              <span class="ed-pill" aria-hidden="true">Principle 3</span>
+              <h4 class="ck-principle-title"><span class="sr-only">Principle 3: </span>Low-stakes</h4>
               <p class="ck-principle-body">Keep it low-stakes. Nobody should feel like there's a correct way to cook.</p>
             </div>
           </div>
@@ -720,19 +724,19 @@
     </section>
 
     <!-- Solution -->
-    <section class="synthesis" id="solution" style="margin-bottom: 200px;">
+    <section class="synthesis" id="solution" style="margin-bottom: 200px;" aria-labelledby="solution-heading">
       <div class="ck-band" style="background: #f7f4ed;">
         <div style="max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
 
           <div class="synthesis__header">
             <p class="ck-section-label" style="color: var(--cooking);">Reframe</p>
-            <h2 class="synthesis__heading">The Winning Reframe</h2>
+            <h2 id="solution-heading" class="synthesis__heading">The Winning Reframe</h2>
           </div>
 
           <div class="ck-frames-grid">
             <div class="ck-frame-card">
-              <p class="ck-frame-eyebrow">Frame 1</p>
-              <p class="ck-frame-title">Mindset</p>
+              <p class="ck-frame-eyebrow" aria-hidden="true">Frame 1</p>
+              <h3 class="ck-frame-title"><span class="sr-only">Frame 1: </span>Mindset</h3>
               <p class="ck-frame-tagline">Get rid of all-or-nothing thinking</p>
               <ul class="ck-frame-tags tag-list" role="list">
                 <li class="ck-frame-tag ck-frame-tag--off">Flexibility</li>
@@ -741,9 +745,9 @@
               </ul>
             </div>
             <div class="ck-frame-card ck-frame-card--winner">
-              <p class="ck-frame-eyebrow">Frame 2</p>
+              <p class="ck-frame-eyebrow" aria-hidden="true">Frame 2</p>
               <span class="ck-frame-badge">winning frame</span>
-              <p class="ck-frame-title">Environment</p>
+              <h3 class="ck-frame-title"><span class="sr-only">Frame 2: </span>Environment</h3>
               <p class="ck-frame-tagline">You don't need a fancy kitchen</p>
               <ul class="ck-frame-tags tag-list" role="list">
                 <li class="ck-frame-tag ck-frame-tag--on">Flexibility</li>
@@ -752,8 +756,8 @@
               </ul>
             </div>
             <div class="ck-frame-card">
-              <p class="ck-frame-eyebrow">Frame 3</p>
-              <p class="ck-frame-title">Identity</p>
+              <p class="ck-frame-eyebrow" aria-hidden="true">Frame 3</p>
+              <h3 class="ck-frame-title"><span class="sr-only">Frame 3: </span>Identity</h3>
               <p class="ck-frame-tagline">I'm not a cook</p>
               <ul class="ck-frame-tags tag-list" role="list">
                 <li class="ck-frame-tag ck-frame-tag--off">Flexibility</li>
@@ -783,12 +787,12 @@
     </section>
 
     <!-- Design Implications -->
-    <section class="synthesis" id="outcome" style="margin-bottom: 200px;">
+    <section class="synthesis" id="outcome" style="margin-bottom: 200px;" aria-labelledby="outcome-heading">
       <div class="synthesis__inner">
 
         <div class="synthesis__header">
           <p class="ck-section-label" style="color: var(--cooking);">Design</p>
-          <h2 class="synthesis__heading">Design Implications</h2>
+          <h2 id="outcome-heading" class="synthesis__heading">Design Implications</h2>
         </div>
 
         <!-- Sub-section 1: Feature Concept overview cards -->
@@ -859,15 +863,15 @@
     </section>
 
     <!-- Takeaways -->
-    <section class="next-steps" id="takeaways">
+    <section class="next-steps" id="takeaways" aria-labelledby="takeaways-heading">
       <div style="max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
 
         <div class="synthesis__header">
           <p class="ck-section-label" style="color: var(--cooking);">Reframe</p>
-          <h2 class="synthesis__heading">Takeaways</h2>
+          <h2 id="takeaways-heading" class="synthesis__heading">Takeaways</h2>
         </div>
 
-        <div class="ck-takeaways-img"><svg width="100%" height="auto" viewBox="0 0 1047 1127" fill="none">
+        <div class="ck-takeaways-img"><svg width="100%" viewBox="0 0 1047 1127" fill="none">
 <path d="M269.495 106.219C269.495 106.219 318.552 57.1401 328.275 48.3265C337.998 39.5376 390.757 3.41931 390.757 3.41931C390.757 3.41931 428.241 29.3415 425.946 32.1313C423.651 34.921 349.571 90.9377 340.786 100.196C332.001 109.454 321.81 120.563 321.81 120.563C321.81 120.563 370.398 172.432 373.656 244.669C376.888 316.906 366.722 391.463 369.954 397.487C373.187 403.511 394.952 449.356 394.952 449.356C394.952 449.356 294.048 476.216 280.155 482.709C266.262 489.202 206.1 508.187 197.315 519.297C188.53 530.406 158.425 552.181 156.13 551.712C153.81 551.243 141.793 494.288 139.473 451.677C138.412 431.926 140.855 301.179 148.727 271.085C156.599 240.99 182.509 186.801 197.784 168.754C213.059 150.682 246.398 120.143 251.95 115.971C257.502 111.799 269.544 106.244 269.544 106.244L269.495 106.219Z" fill="#F2B200"/>
 <path d="M757.38 160.409C757.38 160.409 724.041 172.901 718.489 189.59C712.937 206.255 714.319 222.944 714.319 222.944C714.319 222.944 887.895 392.895 888.808 397.067C889.721 401.239 890.659 606.84 892.041 607.309C893.423 607.778 906.847 631.848 908.229 632.786C909.611 633.725 929.525 630.466 963.307 604.075C997.09 577.683 1024.41 543.886 1029.49 525.345C1034.57 506.829 1044.77 465.6 1039.68 431.803C1034.6 398.005 1019.77 363.738 995.708 340.112C971.648 316.486 952.203 308.166 939.692 301.204C927.205 294.267 889.697 267.406 879.974 244.249C870.251 221.092 854.063 197.021 834.149 179.888C814.235 162.755 764.709 159.051 757.306 160.434L757.38 160.409Z" fill="#6AA49A"/>
 <path d="M751.802 184.48C739.735 186.603 707.828 196.059 712.912 235.88C717.995 275.702 724.485 322.485 720.784 333.595C717.082 344.704 701.338 386.846 695.317 402.128C689.296 417.41 687.445 422.051 687.445 422.051C687.445 422.051 727.249 378.526 762.882 376.206C798.516 373.885 833.705 386.846 858.233 403.535C882.762 420.2 902.676 453.553 899.419 485.499C896.186 517.445 891.547 528.554 883.206 540.133C874.866 551.712 855.889 561.908 855.889 561.908L898.925 618.394C898.925 618.394 924.392 596.174 931.326 585.978C938.26 575.782 956.324 533.64 956.793 507.718C957.261 481.796 956.324 427.137 932.264 396.573C908.204 366.01 877.654 335.915 863.761 319.695C849.868 303.5 836 283.108 831.36 271.529C826.721 259.951 811.101 213.76 794.789 198.355C778.478 182.949 759.6 183.073 751.753 184.455L751.802 184.48Z" fill="#AACF6D"/>
@@ -903,17 +907,17 @@
         <div class="ck-themes">
 
           <div class="ck-theme">
-            <p class="ck-theme__label">What I'd do differently:</p>
+            <h3 class="ck-theme__label">What I'd do differently:</h3>
             <p class="methodology__body">Next time I'd name the target user earlier. I'd also put the gap from the design audit on the slide instead of only explaining it out loud.</p>
           </div>
 
           <div class="ck-theme">
-            <p class="ck-theme__label">What this project taught me:</p>
+            <h3 class="ck-theme__label">What this project taught me:</h3>
             <p class="methodology__body">Coming up with new frames was easier than I expected. Letting the evidence choose between them took more discipline.</p>
           </div>
 
           <div class="ck-theme">
-            <p class="ck-theme__label">What I want to carry forward:</p>
+            <h3 class="ck-theme__label">What I want to carry forward:</h3>
             <p class="methodology__body">A reframe lands best when the audience gets there on their own. I want to get better at laying out the steps that lead them to it.</p>
           </div>
 
@@ -930,21 +934,25 @@
   (function () {
     var EI = 'cubic-bezier(0.22,1,0.36,1)';
     var EO = 'ease-out';
-    document.body.style.opacity   = '0';
-    document.body.style.transform = 'translateY(16px)';
-    requestAnimationFrame(function () {
+    // Reduce motion: page appears at once, no fade/slide, no fade-out on leave
+    var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!RM) {
+      document.body.style.opacity   = '0';
+      document.body.style.transform = 'translateY(16px)';
       requestAnimationFrame(function () {
-        document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
-        document.body.style.opacity    = '1';
-        document.body.style.transform  = 'translateY(0)';
+        requestAnimationFrame(function () {
+          document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
+          document.body.style.opacity    = '1';
+          document.body.style.transform  = 'translateY(0)';
+        });
       });
-    });
-    document.body.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === 'transform') {
-        document.body.style.transform = '';
-        document.body.removeEventListener('transitionend', handler);
-      }
-    });
+      document.body.addEventListener('transitionend', function handler(e) {
+        if (e.propertyName === 'transform') {
+          document.body.style.transform = '';
+          document.body.removeEventListener('transitionend', handler);
+        }
+      });
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a');
       if (!a) return;
@@ -952,6 +960,7 @@
       if (!href || href.charAt(0) === '#') return;
       if (/^(https?:)?\/\/|^mailto:|^tel:/.test(href)) return;
       if (a.hasAttribute('download') || a.target === '_blank') return;
+      if (RM) return;
       e.preventDefault();
       document.body.style.transition = 'opacity 250ms ' + EO;
       document.body.style.opacity    = '0';
@@ -1071,7 +1080,10 @@
         if (!target) return;
         e.preventDefault();
         var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        // Move keyboard focus to the section too, so the next Tab continues from there
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       });
     });
 
@@ -1082,11 +1094,38 @@
   (function () {
     var btn = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
-      btn.classList.toggle('is-visible', window.pageYOffset > 400);
+      // Hidden button stays out of the Tab order and away from screen readers
+      var show = window.pageYOffset > 400;
+      btn.classList.toggle('is-visible', show);
+      btn.tabIndex = show ? 0 : -1;
+      if (show) btn.removeAttribute('aria-hidden'); else btn.setAttribute('aria-hidden', 'true');
     }, { passive: true });
     btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      // Send keyboard focus back to the top of the page with it
+      document.getElementById('main').focus({ preventScroll: true });
     });
+  })();
+  </script>
+  <script>
+  /* Frames carousel: on small screens it scrolls sideways, so keyboard users
+     need to be able to focus it and scroll it with the arrow keys */
+  (function () {
+    var grid = document.querySelector('.ck-frames-grid');
+    if (!grid) return;
+    function sync() {
+      if (grid.scrollWidth > grid.clientWidth + 1) {
+        grid.setAttribute('tabindex', '0');
+        grid.setAttribute('role', 'region');
+        grid.setAttribute('aria-label', 'The three frames, scrolls sideways');
+      } else {
+        grid.removeAttribute('tabindex');
+        grid.removeAttribute('role');
+        grid.removeAttribute('aria-label');
+      }
+    }
+    sync();
+    window.addEventListener('resize', sync);
   })();
   </script>
   <script src="./animations.js"></script>

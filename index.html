@@ -71,7 +71,9 @@
       padding: 0;
     }
 
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
       background: #faf7f2;
@@ -425,6 +427,11 @@
       flex: 1;
       text-decoration: none;
     }
+
+    /* Code order is title, description, tags, image so screen readers hear the
+       title first; these put them back in the visual order */
+    .card .card-image { order: -1; }
+    .card .card-tags { order: -1; }
 
     /* Top image */
     .card-image {
@@ -827,10 +834,23 @@
       flex-direction: column;
       border-bottom: 1px solid #e0e1e6;
       width: 100%;
-      cursor: pointer;
+    }
+
+    .exp-heading {
+      width: 100%;
+      margin: 0;
+      font: inherit;
     }
 
     .exp-row-trigger {
+      /* reset the button so it looks like the old row */
+      margin: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
       position: relative;
       display: flex;
       flex-direction: row;
@@ -878,21 +898,30 @@
       color: #080821;
     }
 
-    .exp-row[aria-expanded="true"] .exp-arrow {
+    .exp-row.is-open .exp-arrow {
       transform: translateY(-50%) rotate(180deg);
     }
 
     /* Accordion body */
 
+    /* Closed = hidden from screen readers too (visibility flips after the close animation) */
     .exp-body {
       display: grid;
       grid-template-rows: 0fr;
       overflow: hidden;
-      transition: grid-template-rows 280ms ease;
+      visibility: hidden;
+      transition: grid-template-rows 280ms ease, visibility 0s linear 280ms;
     }
 
-    .exp-row[aria-expanded="true"] .exp-body {
+    .exp-row.is-open .exp-body {
       grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 280ms ease, visibility 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .exp-body,
+      .exp-arrow { transition: none; }
     }
 
     .exp-body-inner {
@@ -979,6 +1008,17 @@
       font-weight: 400;
       letter-spacing: 0;
       color: #080821;
+    }
+
+    .connect-value a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .connect-value a:hover,
+    .connect-value a:focus-visible {
+      color: var(--orange);
     }
 
 
@@ -1232,7 +1272,7 @@
       <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
-        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
+        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect<span class="sr-only"> (opens in new tab)</span></a>
       </nav>
     </div>
   </header>
@@ -1283,8 +1323,9 @@
 
           <!-- SVA line -->
           <div class="hero-sva">
-            <span class="hero-mfa">Pursuing MFA @</span>
-            <span class="hero-sva-name">SVA IxD</span>
+            <span class="sr-only">Pursuing MFA at SVA IxD</span>
+            <span class="hero-mfa" aria-hidden="true">Pursuing MFA @</span>
+            <span class="hero-sva-name" aria-hidden="true">SVA IxD</span>
           </div>
 
         </div><!-- /hero-inner -->
@@ -1306,10 +1347,10 @@
            Cooking (full width, horizontal)
     =========================================== -->
 
-    <section id="featured-work" aria-label="Selected work">
+    <section id="featured-work" aria-labelledby="featured-work-heading">
 
       <!-- Section header -->
-      <p class="fw-section-header">Featured Work</p>
+      <h2 class="fw-section-header" id="featured-work-heading">Featured Work</h2>
 
       <!-- Group 1: Practice — GreenThumb + Edily -->
       <div class="card-group">
@@ -1323,46 +1364,46 @@
 
           <!-- GreenThumb -->
           <article class="card card--greenthumb">
-            <a href="./greenthumb.html">
-              <div class="card-image">
-                <img
-                  src="./images/home-card-gt-sm.webp"
-                  alt="GreenThumb project"
-                  loading="lazy"
-                  decoding="async"
-                  style="background-color: #E8E4DE" width="4941" height="3294">
-              </div>
+            <a href="./greenthumb.html" aria-labelledby="card-title-greenthumb">
               <div class="card-content">
+                <h3 class="card-title" id="card-title-greenthumb">GreenThumb: Scaling Belonging Across NYC Gardens</h3>
+                <p class="card-desc">Uncovering why volunteers disengage from NYC's largest community gardening program and helping gardens actually retain the people who show up.</p>
                 <ul class="card-tags tag-list" role="list">
                   <li class="pill pill--gt-filled">Grad School</li>
                   <li class="pill pill--gt-outline">Service Design</li>
                   <li class="pill pill--gt-outline">UX Research</li>
                 </ul>
-                <h2 class="card-title">GreenThumb: Scaling Belonging Across NYC Gardens</h2>
-                <p class="card-desc">Uncovering why volunteers disengage from NYC's largest community gardening program and helping gardens actually retain the people who show up.</p>
+              </div>
+              <div class="card-image">
+                <img
+                  src="./images/home-card-gt-sm.webp"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style="background-color: #E8E4DE" width="4941" height="3294">
               </div>
             </a>
           </article>
 
           <!-- Edily -->
           <article class="card card--edily">
-            <a href="./edily.html">
-              <div class="card-image">
-                <img
-                  src="./images/home-card-edily-sm.webp"
-                  alt="Edily Gamification project"
-                  loading="lazy"
-                  decoding="async"
-                  style="background-color: #E8E4DE" width="3500" height="2500">
-              </div>
+            <a href="./edily.html" aria-labelledby="card-title-edily">
               <div class="card-content">
+                <h3 class="card-title" id="card-title-edily">Edily Gamification</h3>
+                <p class="card-desc">Designing gamification features for a short-form educational video platform — exploring how to drive real student learning, not just engagement.</p>
                 <ul class="card-tags tag-list" role="list">
                   <li class="pill pill--edily-filled">Internship</li>
                   <li class="pill pill--edily-outline">Feature Design</li>
                   <li class="pill pill--edily-outline">Product Strategy</li>
                 </ul>
-                <h2 class="card-title">Edily Gamification</h2>
-                <p class="card-desc">Designing gamification features for a short-form educational video platform — exploring how to drive real student learning, not just engagement.</p>
+              </div>
+              <div class="card-image">
+                <img
+                  src="./images/home-card-edily-sm.webp"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style="background-color: #E8E4DE" width="3500" height="2500">
               </div>
             </a>
           </article>
@@ -1380,23 +1421,23 @@
         </div>
 
         <article class="card card--cooking">
-          <a href="./cooking.html">
-            <div class="card-image card-image--side">
-              <img
-                src="./images/home-card-cooking-sm.webp"
-                alt="Reframing Healthy Cooking Habits project"
-                loading="lazy"
-                decoding="async"
-                style="background-color: #E8E4DE" width="4500" height="3000">
-            </div>
+          <a href="./cooking.html" aria-labelledby="card-title-cooking">
             <div class="card-content">
+              <h3 class="card-title" id="card-title-cooking">Reframing Healthy Cooking Habits</h3>
+              <p class="card-desc">Reframing why unhealthy eating and cooking feel disconnected — and reframing the problem entirely to design solutions that actually fit people's lives.</p>
               <ul class="card-tags tag-list" role="list">
                 <li class="pill pill--cook-filled">Speculative</li>
                 <li class="pill pill--cook-outline">UX Research</li>
                 <li class="pill pill--cook-outline">Behavior Change</li>
               </ul>
-              <h2 class="card-title">Reframing Healthy Cooking Habits</h2>
-              <p class="card-desc">Reframing why unhealthy eating and cooking feel disconnected — and reframing the problem entirely to design solutions that actually fit people's lives.</p>
+            </div>
+            <div class="card-image card-image--side">
+              <img
+                src="./images/home-card-cooking-sm.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style="background-color: #E8E4DE" width="4500" height="3000">
             </div>
           </a>
         </article>
@@ -1443,7 +1484,7 @@
           <!-- Portrait card -->
           <div class="about-portrait">
             <div class="portrait-header">
-              <p class="portrait-label">About Me</p>
+              <h2 class="portrait-label">About Me</h2>
             </div>
             <img class="portrait-photo"
               src="./images/home-about-main.webp"
@@ -1461,7 +1502,7 @@
             <p>Hi, I'm Darren — an Interaction Designer centered around systems-focused, research driven designs. Current pursuing my MFA at SVA.</p>
             <p>I keep finding myself drawn to the gap between how systems are designed and how people actually experience them. The solution is already there: in the data, in implicit behaviors, in the cracks of cultures and social norms. My job is to find them, connect the dots, and translate them for the people who need them most.</p>
           </div>
-          <a class="btn-resume" href="https://drive.google.com/file/d/1ebdviARhkuk2XpR2rC92T1PPj1etODHl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Resume</a>
+          <a class="btn-resume" href="https://drive.google.com/file/d/1ebdviARhkuk2XpR2rC92T1PPj1etODHl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Resume<span class="sr-only"> (opens in new tab)</span></a>
         </div>
 
       </section>
@@ -1474,22 +1515,24 @@
 
         <div class="exp-table">
 
-          <div class="exp-row" aria-expanded="false">
-            <div class="exp-row-trigger">
-              <div class="exp-left">
-                <span class="exp-role">UX/UI Design Intern</span>
-                <span class="exp-year">2025</span>
-              </div>
-              <div class="exp-right">
-                <span class="exp-company">The Care Hack</span>
-              </div>
-              <span class="exp-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
-            <div class="exp-body">
+          <div class="exp-row">
+            <h3 class="exp-heading">
+              <button class="exp-row-trigger" type="button" aria-expanded="false" aria-controls="exp-body-1">
+                <span class="exp-left">
+                  <span class="exp-role">UX/UI Design Intern</span>
+                  <span class="exp-year">2025</span>
+                </span>
+                <span class="exp-right">
+                  <span class="exp-company">The Care Hack</span>
+                </span>
+                <span class="exp-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div class="exp-body" id="exp-body-1">
               <div class="exp-body-inner">
                 <div class="exp-body-tags">5 months</div>
                 <div class="exp-body-desc">
@@ -1501,22 +1544,24 @@
             </div>
           </div>
 
-          <div class="exp-row" aria-expanded="false">
-            <div class="exp-row-trigger">
-              <div class="exp-left">
-                <span class="exp-role">UX/UI Design Intern</span>
-                <span class="exp-year">2024</span>
-              </div>
-              <div class="exp-right">
-                <span class="exp-company">Immer</span>
-              </div>
-              <span class="exp-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
-            <div class="exp-body">
+          <div class="exp-row">
+            <h3 class="exp-heading">
+              <button class="exp-row-trigger" type="button" aria-expanded="false" aria-controls="exp-body-2">
+                <span class="exp-left">
+                  <span class="exp-role">UX/UI Design Intern</span>
+                  <span class="exp-year">2024</span>
+                </span>
+                <span class="exp-right">
+                  <span class="exp-company">Immer</span>
+                </span>
+                <span class="exp-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div class="exp-body" id="exp-body-2">
               <div class="exp-body-inner">
                 <div class="exp-body-tags">3 months</div>
                 <div class="exp-body-desc">
@@ -1526,22 +1571,24 @@
             </div>
           </div>
 
-          <div class="exp-row" aria-expanded="false">
-            <div class="exp-row-trigger">
-              <div class="exp-left">
-                <span class="exp-role">UX/UI Intern</span>
-                <span class="exp-year">2023 - 2024</span>
-              </div>
-              <div class="exp-right">
-                <span class="exp-company">Edily Learning</span>
-              </div>
-              <span class="exp-arrow" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
-            <div class="exp-body">
+          <div class="exp-row">
+            <h3 class="exp-heading">
+              <button class="exp-row-trigger" type="button" aria-expanded="false" aria-controls="exp-body-3">
+                <span class="exp-left">
+                  <span class="exp-role">UX/UI Intern</span>
+                  <span class="exp-year">2023 - 2024</span>
+                </span>
+                <span class="exp-right">
+                  <span class="exp-company">Edily Learning</span>
+                </span>
+                <span class="exp-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div class="exp-body" id="exp-body-3">
               <div class="exp-body-inner">
                 <div class="exp-body-tags">7 months</div>
                 <div class="exp-body-desc">
@@ -1563,24 +1610,24 @@
 
         <h2 class="connect-heading">Let's Connect</h2>
 
-        <div class="connect-info">
+        <dl class="connect-info">
 
           <div class="connect-block">
-            <span class="connect-label">Mail:</span>
-            <span class="connect-value">dc45008@gmail.com</span>
+            <dt class="connect-label">Mail:</dt>
+            <dd class="connect-value"><a href="mailto:dc45008@gmail.com">dc45008@gmail.com</a></dd>
           </div>
 
           <div class="connect-block">
-            <span class="connect-label">Phone:</span>
-            <span class="connect-value">973 873 4508</span>
+            <dt class="connect-label">Phone:</dt>
+            <dd class="connect-value"><a href="tel:+19738734508">973 873 4508</a></dd>
           </div>
 
           <div class="connect-block">
-            <span class="connect-label">Location:</span>
-            <span class="connect-value">New York City, NYC</span>
+            <dt class="connect-label">Location:</dt>
+            <dd class="connect-value">New York City, NYC</dd>
           </div>
 
-        </div>
+        </dl>
 
       </section>
 
@@ -1607,21 +1654,25 @@
   (function () {
     var EI = 'cubic-bezier(0.22,1,0.36,1)';
     var EO = 'ease-out';
-    document.body.style.opacity   = '0';
-    document.body.style.transform = 'translateY(16px)';
-    requestAnimationFrame(function () {
+    // Reduce motion: page appears at once, no fade/slide, no fade-out on leave
+    var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!RM) {
+      document.body.style.opacity   = '0';
+      document.body.style.transform = 'translateY(16px)';
       requestAnimationFrame(function () {
-        document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
-        document.body.style.opacity    = '1';
-        document.body.style.transform  = 'translateY(0)';
+        requestAnimationFrame(function () {
+          document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
+          document.body.style.opacity    = '1';
+          document.body.style.transform  = 'translateY(0)';
+        });
       });
-    });
-    document.body.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === 'transform') {
-        document.body.style.transform = '';
-        document.body.removeEventListener('transitionend', handler);
-      }
-    });
+      document.body.addEventListener('transitionend', function handler(e) {
+        if (e.propertyName === 'transform') {
+          document.body.style.transform = '';
+          document.body.removeEventListener('transitionend', handler);
+        }
+      });
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a');
       if (!a) return;
@@ -1640,10 +1691,14 @@
         var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (target) {
           var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
-          window.scrollTo({ top: top, behavior: 'smooth' });
+          window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          // Move keyboard focus to the section too, so the next Tab continues from there
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
         }
         return;
       }
+      if (RM) return;
       e.preventDefault();
       document.body.style.transition = 'opacity 250ms ' + EO;
       document.body.style.opacity    = '0';
@@ -1686,6 +1741,9 @@
     }
 
     function scatterLines(root, startDelay, lineGap) {
+      // Words are split into pieces only for the animation; the original text is
+      // put back afterwards so screen readers read one sentence, not word by word
+      var original = root.innerHTML;
       var wordSpans = [];
       function walk(node) {
         if (node.nodeType === 3) {
@@ -1715,6 +1773,7 @@
           lineMap[y].push(s);
         });
         var lineYs = Object.keys(lineMap).map(Number).sort(function (a, b) { return a - b; });
+        setTimeout(function () { root.innerHTML = original; }, startDelay + lineYs.length * lineGap + 450);
         lineYs.forEach(function (y, i) {
           lineMap[y].forEach(function (s) {
             setTimeout(function () {
@@ -1728,58 +1787,69 @@
       });
     }
 
-    /* ── Hero sequence ── */
+    // Reduce motion: skip the hero intro, everything is already visible
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      /* ── Hero sequence ── */
 
-    // 1. Star
-    dropIn(document.querySelector('.hero-star'), 0, 450, true);
+      // 1. Star
+      dropIn(document.querySelector('.hero-star'), 0, 450, true);
 
-    // 2. Pitch + SVA
-    scatterLines(document.querySelector('.hero-pitch'), 750, 120);
-    scatterLines(document.querySelector('.hero-sva'),   950, 100);
+      // 2. Pitch + SVA
+      scatterLines(document.querySelector('.hero-pitch'), 750, 120);
+      scatterLines(document.querySelector('.hero-sva'),   950, 100);
 
-    // 3. Name + nav
-    dropIn(document.querySelector('header.site-header'), 1100, 500);
+      // 3. Name + nav
+      dropIn(document.querySelector('header.site-header'), 1100, 500);
 
-    var nameEl = document.querySelector('h1.hero-name');
-    var lines   = nameEl.textContent.split('\n');
-    nameEl.innerHTML = lines.map(function (l) {
-      return '<span style="display:block;will-change:opacity,transform;opacity:0;transform:translateY(-20px)">' + l + '</span>';
-    }).join('');
-    // The two block lines would be read as "DarrenChia"; give the heading its spoken name
-    nameEl.setAttribute('aria-label', lines.join(' ').replace(/\s+/g, ' ').trim());
-    nameEl.querySelectorAll('span').forEach(function (span, i) {
-      setTimeout(function () {
-        requestAnimationFrame(function () {
-          span.style.transition = 'opacity 480ms ' + EASE_OUT + ', transform 480ms ' + EASE_OUT;
-          getComputedStyle(span).opacity;
-          span.style.opacity   = '1';
-          span.style.transform = 'translateY(0)';
-        });
-      }, 1100 + i * 160);
-    });
+      var nameEl = document.querySelector('h1.hero-name');
+      var lines   = nameEl.textContent.split('\n');
+      var nameOriginal = nameEl.innerHTML;
+      nameEl.innerHTML = lines.map(function (l) {
+        return '<span style="display:block;will-change:opacity,transform;opacity:0;transform:translateY(-20px)">' + l + '</span>';
+      }).join('');
+      // The two block lines would be read as "DarrenChia"; give the heading its spoken name
+      nameEl.setAttribute('aria-label', lines.join(' ').replace(/\s+/g, ' ').trim());
+      nameEl.querySelectorAll('span').forEach(function (span, i) {
+        setTimeout(function () {
+          requestAnimationFrame(function () {
+            span.style.transition = 'opacity 480ms ' + EASE_OUT + ', transform 480ms ' + EASE_OUT;
+            getComputedStyle(span).opacity;
+            span.style.opacity   = '1';
+            span.style.transform = 'translateY(0)';
+          });
+        }, 1100 + i * 160);
+      });
+      // Put the plain name back once it has dropped in
+      setTimeout(function () { nameEl.innerHTML = nameOriginal; nameEl.removeAttribute('aria-label'); }, 1100 + lines.length * 160 + 520);
 
-    // 4. Dividers
-    Array.from(document.querySelectorAll('#hero .hero-divider')).forEach(function (el) {
-      el.style.transform       = 'scaleX(0)';
-      el.style.transformOrigin = 'center';
-      setTimeout(function () {
-        el.style.transition = 'transform 240ms cubic-bezier(0.25,0,0.3,1)';
-        void el.offsetHeight;
-        el.style.transform  = 'scaleX(1)';
-      }, 1750);
-    });
+      // 4. Dividers
+      Array.from(document.querySelectorAll('#hero .hero-divider')).forEach(function (el) {
+        el.style.transform       = 'scaleX(0)';
+        el.style.transformOrigin = 'center';
+        setTimeout(function () {
+          el.style.transition = 'transform 240ms cubic-bezier(0.25,0,0.3,1)';
+          void el.offsetHeight;
+          el.style.transform  = 'scaleX(1)';
+        }, 1750);
+      });
+    }
 
     /* ── Experience accordion ── */
 
-    document.querySelectorAll('.exp-row').forEach(function (row) {
-      row.addEventListener('click', function () {
-        var isOpen = row.getAttribute('aria-expanded') === 'true';
+    // Buttons work with mouse, Enter and Space; aria-expanded tells screen readers open/closed
+    document.querySelectorAll('.exp-row-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
         // Close all others
-        document.querySelectorAll('.exp-row[aria-expanded="true"]').forEach(function (r) {
-          r.setAttribute('aria-expanded', 'false');
+        document.querySelectorAll('.exp-row-trigger[aria-expanded="true"]').forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+          b.closest('.exp-row').classList.remove('is-open');
         });
         // Toggle this one
-        row.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        if (!isOpen) {
+          btn.setAttribute('aria-expanded', 'true');
+          btn.closest('.exp-row').classList.add('is-open');
+        }
       });
     });
 

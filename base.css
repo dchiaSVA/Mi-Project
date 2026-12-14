@@ -132,6 +132,18 @@ main:focus {
   outline: none;
 }
 
+/* Keyboard focus: the same 2px orange ring the Work menu uses, everywhere */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Spots that script moves focus to (main, a section after a jump link)
+   don't need a ring: the next Tab continues from there */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Lists used for tag/pill groups keep their original look */
 .tag-list {
   list-style: none;

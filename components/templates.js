@@ -13,22 +13,22 @@ window.Components = {
   renderHero: function (data) {
     var metaCols = data.meta.map(function (col) {
       var values = col.values.map(function (v) {
-        return '<span class="hero__meta-value">' + v + '</span>';
+        return '<dd class="hero__meta-value">' + v + '</dd>';
       }).join('');
       return (
         '<div class="hero__meta-col">' +
-          '<span class="hero__meta-label">' + col.label + '</span>' +
+          '<dt class="hero__meta-label">' + col.label + '</dt>' +
           values +
         '</div>'
       );
     }).join('');
 
     return (
-      '<section class="hero">' +
+      '<section class="hero" aria-labelledby="cs-title">' +
         '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
-        '<h1 class="hero__title">' + data.title + '</h1>' +
+        '<h1 class="hero__title" id="cs-title">' + data.title + '</h1>' +
         '<p class="hero__subtitle">' + data.subtitle + '</p>' +
-        '<div class="hero__meta">' + metaCols + '</div>' +
+        '<dl class="hero__meta">' + metaCols + '</dl>' +
       '</section>'
     );
   },
@@ -68,8 +68,8 @@ window.Components = {
     var idAttr = data.id ? ' id="' + data.id + '"' : '';
 
     return (
-      '<section class="overview"' + idAttr + '>' +
-        '<h2 class="sr-only">Overview</h2>' +
+      '<section class="overview"' + idAttr + ' aria-labelledby="overview-heading">' +
+        '<h2 class="sr-only" id="overview-heading">Overview</h2>' +
         '<div class="overview__inner">' +
           lead +
           '<div class="overview__cols">' + cols + '</div>' +

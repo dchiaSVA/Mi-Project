@@ -306,7 +306,8 @@
 .site-header__logo {
   transition: opacity 150ms ease;
 }
-.site-header__logo:hover {
+.site-header__logo:hover,
+.site-header__logo:focus-visible {
   opacity: 0.65;
 }
 
@@ -314,7 +315,8 @@
 .site-header__links a {
   transition: color 150ms ease;
 }
-.site-header__links a:hover {
+.site-header__links a:hover,
+.site-header__links a:focus-visible {
   color: var(--orange);
 }
 
@@ -330,22 +332,47 @@
 .card.card {
   transition: translate 250ms ease-out;
 }
-.card.card:hover {
+.card.card:hover,
+.card.card:has(> a:focus-visible) {
   translate: 0 -6px !important;
+}
+/* Keyboard ring for cards. The card clips its contents and #featured-work
+   hides overflow (cards sit flush with its sides), so an outside ring gets
+   cut off; a plain outline also sits under the zooming image. So the ring
+   is a layer drawn on top, just inside the card's edge. */
+.card {
+  position: relative;
+}
+.card:has(> a:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid var(--orange);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card > a:focus-visible {
+  outline: none;
 }
 .card .card-image img,
 .card .card-image--side img {
   transition: transform 250ms ease-out;
 }
 .card:hover .card-image img,
-.card:hover .card-image--side img {
+.card:hover .card-image--side img,
+.card:has(> a:focus-visible) .card-image img,
+.card:has(> a:focus-visible) .card-image--side img {
   transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card.card:hover { translate: none !important; }
+  .card.card:hover,
+  .card.card:has(> a:focus-visible) { translate: none !important; }
   .card:hover .card-image img,
-  .card:hover .card-image--side img { transform: none; }
+  .card:hover .card-image--side img,
+  .card:has(> a:focus-visible) .card-image img,
+  .card:has(> a:focus-visible) .card-image--side img { transform: none; }
 }
 
 @media (max-width: 809px) {

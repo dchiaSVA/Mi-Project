@@ -206,7 +206,7 @@
       <nav class="site-header__links" aria-label="Main">
         <a href="./index.html#featured-work">Work</a>
         <a href="./index.html#info">About me</a>
-        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect</a>
+        <a href="https://www.linkedin.com/in/darren-chia-648151233" target="_blank" rel="noopener">Connect<span class="sr-only"> (opens in new tab)</span></a>
       </nav>
     </div>
   </header>
@@ -223,7 +223,7 @@
     <a href="#takeaways"><span class="sidebar-node"></span><span class="sidebar-label">Takeaways</span></a>
   </nav>
 
-  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" tabindex="-1" aria-hidden="true">↑</button>
 
   <main class="page-wrapper" id="main" tabindex="-1">
 
@@ -237,11 +237,11 @@
     <div id="ed-overview"></div>
 
     <!-- Problem Statement -->
-    <section class="context cs-band" id="problem-statement">
+    <section class="context cs-band" id="problem-statement" aria-labelledby="problem-statement-heading">
       <div class="context__inner">
 
         <div class="context__header">
-          <h2 class="context__heading">Problem Statement</h2>
+          <h2 id="problem-statement-heading" class="context__heading">Problem Statement</h2>
         </div>
 
         <div class="img-block img-block--full" style="max-width: 60%; margin: 0 auto;">
@@ -258,17 +258,17 @@
           <div class="ed-goals__cols">
             <div class="ed-goals__col">
               <img class="ed-goals__icon" src="./images/edily-goal-integration.webp" alt="Integration icon" width="2886" height="2886" loading="lazy">
-              <p class="ed-goals__label">Integration</p>
+              <h3 class="ed-goals__label">Integration</h3>
               <p class="ed-goals__body">Introduce gamification features without disrupting the core infrastructure.</p>
             </div>
             <div class="ed-goals__col">
               <img class="ed-goals__icon" src="./images/edily-goal-retention.webp" alt="Retention icon" width="2886" height="2886" loading="lazy">
-              <p class="ed-goals__label">Retention</p>
+              <h3 class="ed-goals__label">Retention</h3>
               <p class="ed-goals__body">Create an incentive system that helps people learn and keeps them around long term.</p>
             </div>
             <div class="ed-goals__col">
               <img class="ed-goals__icon" src="./images/edily-goal-progression.webp" alt="Progression icon" width="2886" height="2886" loading="lazy">
-              <p class="ed-goals__label">Progression</p>
+              <h3 class="ed-goals__label">Progression</h3>
               <p class="ed-goals__body">Motivate users with a sense of progression and satisfaction.</p>
             </div>
           </div>
@@ -278,11 +278,11 @@
     </section>
 
     <!-- Competitive Analysis -->
-    <section class="methodology" id="comp-analysis">
+    <section class="methodology" id="comp-analysis" aria-labelledby="comp-analysis-heading">
       <div class="methodology__inner">
 
         <div class="methodology__header">
-          <h2 class="methodology__heading">Competitive Analysis</h2>
+          <h2 id="comp-analysis-heading" class="methodology__heading">Competitive Analysis</h2>
         </div>
 
         <p class="methodology__body">Yu-Kai Chou's <strong class="ed-accent">Octalysis framework</strong> sorts gamification into <strong>8</strong> human drives. Since this was for learning, I kept the ones that motivate through reward. Drives that work through pressure or guilt got cut.</p>
@@ -291,7 +291,7 @@
 
           <!-- Step 1 -->
           <div class="ed-step">
-            <p class="ed-step-label">Step 1 - Filtering The Framework</p>
+            <h3 class="ed-step-label">Step 1 - Filtering The Framework</h3>
             <p class="ed-sub-label">8 drives evaluated - 3 prioritized for a learning context</p>
             <div class="ed-pills">
               <span class="ed-pill">Dev &amp; Accomplishment</span>
@@ -307,7 +307,7 @@
 
           <!-- Step 2 -->
           <div class="ed-step">
-            <p class="ed-step-label">Step 2 - Mapping Competitors</p>
+            <h3 class="ed-step-label">Step 2 - Mapping Competitors</h3>
             <div class="ed-competitors">
               <div class="ed-competitor">
                 <span class="ed-competitor__tag">Gaming</span>
@@ -344,29 +344,29 @@
 
           <!-- Step 3 -->
           <div class="ed-step">
-            <p class="ed-step-label">Features To Investigate In Survey</p>
+            <h3 class="ed-step-label">Features To Investigate In Survey</h3>
             <div class="ed-features-grid">
               <div class="ed-feature">
-                <span class="ed-feature__num">1</span>
-                <span class="ed-feature__title">XP &amp; progress bars</span>
+                <span class="ed-feature__num" aria-hidden="true">1</span>
+                <h4 class="ed-feature__title"><span class="sr-only">1. </span>XP &amp; progress bars</h4>
                 <p class="ed-feature__desc">Users need to see growth, not just feel it</p>
                 <span class="ed-feature__count">5 of 6 apps</span>
               </div>
               <div class="ed-feature">
-                <span class="ed-feature__num">2</span>
-                <span class="ed-feature__title">Achievements &amp; badges</span>
+                <span class="ed-feature__num" aria-hidden="true">2</span>
+                <h4 class="ed-feature__title"><span class="sr-only">2. </span>Achievements &amp; badges</h4>
                 <p class="ed-feature__desc">Milestone rewards build identity</p>
                 <span class="ed-feature__count">5 of 6 apps</span>
               </div>
               <div class="ed-feature">
-                <span class="ed-feature__num">3</span>
-                <span class="ed-feature__title">Streak &amp; Daily Tasks</span>
+                <span class="ed-feature__num" aria-hidden="true">3</span>
+                <h4 class="ed-feature__title"><span class="sr-only">3. </span>Streak &amp; Daily Tasks</h4>
                 <p class="ed-feature__desc">Simplest habit loop — hard to break</p>
                 <span class="ed-feature__count">4 of 6 apps</span>
               </div>
               <div class="ed-feature">
-                <span class="ed-feature__num">4</span>
-                <span class="ed-feature__title">Quizzes &amp; practice</span>
+                <span class="ed-feature__num" aria-hidden="true">4</span>
+                <h4 class="ed-feature__title"><span class="sr-only">4. </span>Quizzes &amp; practice</h4>
                 <p class="ed-feature__desc">Only mechanic serving both learning and engagement</p>
                 <span class="ed-feature__count">4 of 6 apps</span>
               </div>
@@ -379,11 +379,11 @@
     </section>
 
     <!-- Quantitative Research -->
-    <section class="methodology cs-band">
+    <section class="methodology cs-band" aria-labelledby="section-2-heading">
       <div class="methodology__inner">
 
         <div class="methodology__header">
-          <h2 class="methodology__heading">Quantitative Research</h2>
+          <h2 id="section-2-heading" class="methodology__heading">Quantitative Research</h2>
         </div>
 
         <p class="methodology__body">I ran two surveys: one about gamification habits in general and one just for long-term Duolingo users.</p>
@@ -398,20 +398,23 @@
             </div>
             <div class="ed-spine__content">
               <div class="ed-survey">
-                <p class="ed-step-label">Survey 1 - General Gamification - 47 Responses</p>
+                <h3 class="ed-step-label">Survey 1 - General Gamification - 47 Responses</h3>
                 <p class="ed-pull-quote">Most people cared more about <span class="ed-accent">seeing their own progress</span> than competing with anyone.</p>
                 <div class="ed-stats">
                   <div class="ed-stat">
-                    <span class="ed-stat__num">62%</span>
-                    <span class="ed-stat__label">progress bars most appealing</span>
+                    <span class="sr-only">62% progress bars most appealing</span>
+                    <span class="ed-stat__num" aria-hidden="true">62%</span>
+                    <span class="ed-stat__label" aria-hidden="true">progress bars most appealing</span>
                   </div>
                   <div class="ed-stat">
-                    <span class="ed-stat__num">30%</span>
-                    <span class="ed-stat__label">rated practice questions highest</span>
+                    <span class="sr-only">30% rated practice questions highest</span>
+                    <span class="ed-stat__num" aria-hidden="true">30%</span>
+                    <span class="ed-stat__label" aria-hidden="true">rated practice questions highest</span>
                   </div>
                   <div class="ed-stat">
-                    <span class="ed-stat__num">45%</span>
-                    <span class="ed-stat__label">points &amp; rewards second</span>
+                    <span class="sr-only">45% points &amp; rewards second</span>
+                    <span class="ed-stat__num" aria-hidden="true">45%</span>
+                    <span class="ed-stat__label" aria-hidden="true">points &amp; rewards second</span>
                   </div>
                 </div>
                 <p class="methodology__body">Leaderboards and social features barely came up. What people did ask for were tasks that made them feel like they'd actually learned something.</p>
@@ -427,24 +430,28 @@
             </div>
             <div class="ed-spine__content">
               <div class="ed-survey">
-                <p class="ed-step-label">Survey 2 - Duolingo Users - Long Term Retention</p>
+                <h3 class="ed-step-label">Survey 2 - Duolingo Users - Long Term Retention</h3>
                 <div class="ed-hero-stat">
-                  <span class="ed-hero-stat__num">90%</span>
-                  <p class="ed-hero-stat__label">of long-term Duolingo users open the app every single day.</p>
+                  <p class="sr-only">90% of long-term Duolingo users open the app every single day.</p>
+                  <span class="ed-hero-stat__num" aria-hidden="true">90%</span>
+                  <p class="ed-hero-stat__label" aria-hidden="true">of long-term Duolingo users open the app every single day.</p>
                 </div>
                 <p class="methodology__body">Opening an app every day is a habit at that point. When people explained why, leaderboards weren't the reason. They talked about streaks, seeing their progress, and the small win of getting an answer right.</p>
                 <div class="ed-stats">
                   <div class="ed-stat">
-                    <span class="ed-stat__num">72%</span>
-                    <span class="ed-stat__label">use it for a year or longer</span>
+                    <span class="sr-only">72% use it for a year or longer</span>
+                    <span class="ed-stat__num" aria-hidden="true">72%</span>
+                    <span class="ed-stat__label" aria-hidden="true">use it for a year or longer</span>
                   </div>
                   <div class="ed-stat">
-                    <span class="ed-stat__num">45%</span>
-                    <span class="ed-stat__label">motivated by stats &amp; level progression</span>
+                    <span class="sr-only">45% motivated by stats &amp; level progression</span>
+                    <span class="ed-stat__num" aria-hidden="true">45%</span>
+                    <span class="ed-stat__label" aria-hidden="true">motivated by stats &amp; level progression</span>
                   </div>
                   <div class="ed-stat">
-                    <span class="ed-stat__num">45%</span>
-                    <span class="ed-stat__label">motivated by friend quests</span>
+                    <span class="sr-only">45% motivated by friend quests</span>
+                    <span class="ed-stat__num" aria-hidden="true">45%</span>
+                    <span class="ed-stat__label" aria-hidden="true">motivated by friend quests</span>
                   </div>
                 </div>
               </div>
@@ -453,21 +460,21 @@
 
           <!-- What This Means for Design -->
           <div class="ed-principles">
-            <p class="ed-step-label">What This Means For Design</p>
+            <h3 class="ed-step-label">What This Means For Design</h3>
             <p class="ed-principles__intro">In the end the research gave me a short list: streaks, progress bars and practice questions. Anything that made people feel trapped was out.</p>
             <div class="ed-card">
-              <span class="ed-card__tag">Principle 1</span>
-              <span class="ed-card__title">Progression first</span>
+              <span class="ed-card__tag" aria-hidden="true">Principle 1</span>
+              <h4 class="ed-card__title"><span class="sr-only">Principle 1: </span>Progression first</h4>
               <p class="ed-card__body">Visible stats before social or competitive features</p>
             </div>
             <div class="ed-card">
-              <span class="ed-card__tag">Principle 2</span>
-              <span class="ed-card__title">Quiz as core loop</span>
+              <span class="ed-card__tag" aria-hidden="true">Principle 2</span>
+              <h4 class="ed-card__title"><span class="sr-only">Principle 2: </span>Quiz as core loop</h4>
               <p class="ed-card__body">Where learning and gamification meet</p>
             </div>
             <div class="ed-card ed-card--highlight">
-              <span class="ed-card__tag">Principle 3</span>
-              <span class="ed-card__title">No coercive mechanics</span>
+              <span class="ed-card__tag" aria-hidden="true">Principle 3</span>
+              <h4 class="ed-card__title"><span class="sr-only">Principle 3: </span>No coercive mechanics</h4>
               <p class="ed-card__body">Every element feels like a reward, not a trap</p>
             </div>
           </div>
@@ -478,9 +485,9 @@
     </section>
 
     <!-- Ideation -->
-    <section class="findings" id="ideation" style="margin-bottom: 200px;">
+    <section class="findings" id="ideation" style="margin-bottom: 200px;" aria-labelledby="ideation-heading">
       <div class="ed-ideation">
-        <h2 class="ed-ideation__heading">Ideation and Wireframing</h2>
+        <h2 id="ideation-heading" class="ed-ideation__heading">Ideation and Wireframing</h2>
         <p class="ed-ideation__body">To turn the research into design opportunities, I ran a How Might We exercise. The ideas fell into five groups: user confidence, engagement frequency, feature discoverability, learning motivation, and technical feasibility.</p>
         <img
           class="ed-ideation__image"
@@ -496,10 +503,10 @@
     </section>
 
     <!-- Outcome -->
-    <section class="synthesis ed-outcome-band" id="outcome">
+    <section class="synthesis ed-outcome-band" id="outcome" aria-labelledby="outcome-heading">
       <div class="ed-outcome">
 
-        <h2 class="ed-outcome__heading">Outcome</h2>
+        <h2 id="outcome-heading" class="ed-outcome__heading">Outcome</h2>
 
         <!-- Feature 1 -->
         <div class="ed-outcome-feature">
@@ -582,23 +589,23 @@
     </section>
 
     <!-- Takeaways -->
-    <section class="next-steps" id="takeaways">
+    <section class="next-steps" id="takeaways" aria-labelledby="takeaways-heading">
       <div class="next-steps__inner">
         <div class="next-steps__header">
-          <h2 class="next-steps__heading">Takeaways</h2>
+          <h2 id="takeaways-heading" class="next-steps__heading">Takeaways</h2>
         </div>
         <p class="methodology__body">This was my first end-to-end UX project at a job. It was also the first time I ran the whole research process on my own.</p>
         <div class="ck-themes">
           <div class="ck-theme">
-            <p class="ck-theme__label">What worked</p>
+            <h3 class="ck-theme__label">What worked</h3>
             <p class="methodology__body">Tying each decision to a research finding made my choices easy to defend. When I presented to my manager, I could walk through why every feature was there.</p>
           </div>
           <div class="ck-theme">
-            <p class="ck-theme__label">What I'd do differently</p>
+            <h3 class="ck-theme__label">What I'd do differently</h3>
             <p class="methodology__body">Next time I'd test concepts earlier, before making full mockups. I'd also dig into the social motivation finding more. The data said it mattered less than progress, but Gen-Z users might underreport it.</p>
           </div>
           <div class="ck-theme">
-            <p class="ck-theme__label">The bigger lesson</p>
+            <h3 class="ck-theme__label">The bigger lesson</h3>
             <p class="methodology__body">I came away seeing gamification as a retention problem first. You have to figure out why people stop before you can give them a reason to come back.</p>
           </div>
         </div>
@@ -613,21 +620,25 @@
   (function () {
     var EI = 'cubic-bezier(0.22,1,0.36,1)';
     var EO = 'ease-out';
-    document.body.style.opacity   = '0';
-    document.body.style.transform = 'translateY(16px)';
-    requestAnimationFrame(function () {
+    // Reduce motion: page appears at once, no fade/slide, no fade-out on leave
+    var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!RM) {
+      document.body.style.opacity   = '0';
+      document.body.style.transform = 'translateY(16px)';
       requestAnimationFrame(function () {
-        document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
-        document.body.style.opacity    = '1';
-        document.body.style.transform  = 'translateY(0)';
+        requestAnimationFrame(function () {
+          document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
+          document.body.style.opacity    = '1';
+          document.body.style.transform  = 'translateY(0)';
+        });
       });
-    });
-    document.body.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === 'transform') {
-        document.body.style.transform = '';
-        document.body.removeEventListener('transitionend', handler);
-      }
-    });
+      document.body.addEventListener('transitionend', function handler(e) {
+        if (e.propertyName === 'transform') {
+          document.body.style.transform = '';
+          document.body.removeEventListener('transitionend', handler);
+        }
+      });
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a');
       if (!a) return;
@@ -635,6 +646,7 @@
       if (!href || href.charAt(0) === '#') return;
       if (/^(https?:)?\/\/|^mailto:|^tel:/.test(href)) return;
       if (a.hasAttribute('download') || a.target === '_blank') return;
+      if (RM) return;
       e.preventDefault();
       document.body.style.transition = 'opacity 250ms ' + EO;
       document.body.style.opacity    = '0';
@@ -754,7 +766,10 @@
         if (!target) return;
         e.preventDefault();
         var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        // Move keyboard focus to the section too, so the next Tab continues from there
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       });
     });
 
@@ -765,10 +780,16 @@
   (function () {
     var btn = document.getElementById('scroll-top');
     window.addEventListener('scroll', function () {
-      btn.classList.toggle('is-visible', window.pageYOffset > 400);
+      // Hidden button stays out of the Tab order and away from screen readers
+      var show = window.pageYOffset > 400;
+      btn.classList.toggle('is-visible', show);
+      btn.tabIndex = show ? 0 : -1;
+      if (show) btn.removeAttribute('aria-hidden'); else btn.setAttribute('aria-hidden', 'true');
     }, { passive: true });
     btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      // Send keyboard focus back to the top of the page with it
+      document.getElementById('main').focus({ preventScroll: true });
     });
   })();
   </script>
