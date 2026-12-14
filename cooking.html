@@ -937,20 +937,26 @@
     // Reduce motion: page appears at once, no fade/slide, no fade-out on leave
     var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!RM) {
-      document.body.style.opacity   = '0';
-      document.body.style.transform = 'translateY(16px)';
+      // Fade the whole page in, but slide only the page content. Fixed elements
+      // and sticky ones (the nav, side nav, scroll-to-top) stay still: a transform on <body> would
+      // carry them along and make the nav bar drift 16px on load.
+      var slideEls = Array.prototype.filter.call(document.body.children, function (el) {
+        return !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName) && !/^(fixed|sticky)$/.test(getComputedStyle(el).position);
+      });
+      document.body.style.opacity = '0';
+      slideEls.forEach(function (el) { el.style.transform = 'translateY(16px)'; });
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
+          document.body.style.transition = 'opacity 400ms ' + EI;
           document.body.style.opacity    = '1';
-          document.body.style.transform  = 'translateY(0)';
+          slideEls.forEach(function (el) {
+            el.style.transition = 'transform 400ms ' + EI;
+            el.style.transform  = 'translateY(0)';
+          });
+          setTimeout(function () {
+            slideEls.forEach(function (el) { el.style.transition = ''; el.style.transform = ''; });
+          }, 450);
         });
-      });
-      document.body.addEventListener('transitionend', function handler(e) {
-        if (e.propertyName === 'transform') {
-          document.body.style.transform = '';
-          document.body.removeEventListener('transitionend', handler);
-        }
       });
     }
     document.addEventListener('click', function (e) {

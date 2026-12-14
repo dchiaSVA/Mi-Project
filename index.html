@@ -1661,20 +1661,26 @@
     // Reduce motion: page appears at once, no fade/slide, no fade-out on leave
     var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!RM) {
-      document.body.style.opacity   = '0';
-      document.body.style.transform = 'translateY(16px)';
+      // Fade the whole page in, but slide only the page content. Fixed elements
+      // and sticky ones (the nav, side nav, scroll-to-top) stay still: a transform on <body> would
+      // carry them along and make the nav bar drift 16px on load.
+      var slideEls = Array.prototype.filter.call(document.body.children, function (el) {
+        return !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName) && !/^(fixed|sticky)$/.test(getComputedStyle(el).position);
+      });
+      document.body.style.opacity = '0';
+      slideEls.forEach(function (el) { el.style.transform = 'translateY(16px)'; });
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          document.body.style.transition = 'opacity 400ms ' + EI + ', transform 400ms ' + EI;
+          document.body.style.transition = 'opacity 400ms ' + EI;
           document.body.style.opacity    = '1';
-          document.body.style.transform  = 'translateY(0)';
+          slideEls.forEach(function (el) {
+            el.style.transition = 'transform 400ms ' + EI;
+            el.style.transform  = 'translateY(0)';
+          });
+          setTimeout(function () {
+            slideEls.forEach(function (el) { el.style.transition = ''; el.style.transform = ''; });
+          }, 450);
         });
-      });
-      document.body.addEventListener('transitionend', function handler(e) {
-        if (e.propertyName === 'transform') {
-          document.body.style.transform = '';
-          document.body.removeEventListener('transitionend', handler);
-        }
       });
     }
     document.addEventListener('click', function (e) {
@@ -1725,9 +1731,9 @@
     document.head.appendChild(style);
 
     /* ── Helpers ── */
-    function dropIn(el, delay, duration, blur) {
+    function dropIn(el, delay, duration, blur, dist) {
       el.style.opacity   = '0';
-      el.style.transform = 'translateY(-20px)';
+      el.style.transform = 'translateY(-' + (dist || 20) + 'px)';
       if (blur) el.style.filter = 'blur(10px)';
       setTimeout(function () {
         var t = 'opacity ' + duration + 'ms ' + EASE_OUT + ', transform ' + duration + 'ms ' + EASE_OUT;
@@ -1803,7 +1809,37 @@
       scatterLines(document.querySelector('.hero-sva'),   950, 100);
 
       // 3. Name + nav
-      dropIn(document.querySelector('header.site-header'), 1100, 500);
+      // Nav: the whole bar glides down a few px and fades in, once the web fonts
+      // have loaded (the swap changes text widths). It stays on its own GPU layer
+      // afterwards (will-change: translate): if the browser dropped that layer when
+      // the animation ended, the text would re-render sharper in one frame, which
+      // reads as a little jump. Uses `translate`, which the hide-on-scroll code
+      // takes over later, so the two never fight.
+      (function () {
+        var header = document.querySelector('header.site-header');
+        if (!header) return;
+        header.style.willChange = 'translate, opacity';
+        header.style.opacity = '0';
+        header.style.translate = '0 -12px';
+        var beat = new Promise(function (resolve) { setTimeout(resolve, 250); });
+        var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        var timeout = new Promise(function (resolve) { setTimeout(resolve, 3000); });
+        Promise.race([Promise.all([beat, fontsReady]), timeout]).then(function () {
+          requestAnimationFrame(function () {
+            header.style.transition = 'opacity 700ms ' + EASE_OUT + ', translate 900ms ' + EASE_OUT;
+            getComputedStyle(header).opacity;
+            header.style.opacity = '1';
+            header.style.translate = '0 0';
+            setTimeout(function () {
+              // Hand the motion back to the stylesheet (hide-on-scroll); keep the layer
+              header.style.transition = '';
+              header.style.translate = '';
+              header.style.opacity = '';
+              header.style.willChange = 'translate';
+            }, 950);
+          });
+        });
+      })();
 
       var nameEl = document.querySelector('h1.hero-name');
       var lines   = nameEl.textContent.split('\n');
