@@ -86,6 +86,11 @@
       font-weight: 400;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      /* clip, where supported, cuts off sideways overflow without turning <body>
+         into its own scroll box. As a scroll box, body grew its own scrollbar
+         while the page-entry slide pushed content 16px down, then dropped it,
+         shifting the whole page ~7px right on load. */
+      overflow-x: clip;
     }
 
 
