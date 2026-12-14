@@ -90,8 +90,10 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen()) {
+      // Only pull focus back when it was inside the menu (a hover-opened menu shouldn't steal it)
+      var hadFocus = menu.contains(document.activeElement);
       setOpen(false);
-      toggle.focus();
+      if (hadFocus) toggle.focus();
     }
   });
 })();
