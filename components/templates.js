@@ -13,9 +13,13 @@ window.Components = {
   renderHero: function (data) {
     return (
       '<section class="hero" aria-labelledby="cs-title">' +
-        '<a class="hero__back" href="./index.html#featured-work">&larr; Back to Work</a>' +
-        '<h1 class="hero__title" id="cs-title">' + data.title + '</h1>' +
-        '<p class="hero__subtitle">' + data.subtitle + '</p>' +
+        '<a class="hero__back" href="./index.html#featured-work"><span aria-hidden="true">&larr;</span> Back to Work</a>' +
+        // hgroup marks the subtitle as part of the title, so checkers stop
+        // reading the 28px <p> as a missing heading. hgroup has no default styles.
+        '<hgroup class="hero__heading">' +
+          '<h1 class="hero__title" id="cs-title">' + data.title + '</h1>' +
+          '<p class="hero__subtitle">' + data.subtitle + '</p>' +
+        '</hgroup>' +
         (data.meta ? Components.renderMeta({ meta: data.meta }) : '') +
       '</section>'
     );

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./case-studies.css">
   <style>
     /* Accent override — must define --cooking value here; styles.css defaults it to var(--ink) */
-    :root { --cooking: #b65214; --accent: var(--cooking); --forest: var(--cooking); }
+    :root { --cooking: #A44A12; --accent: var(--cooking); --forest: var(--cooking); }
 
 
     /* Hero typography — overrides styles.css defaults */
@@ -39,7 +39,7 @@
 
     /* Step structure */
     .ed-steps { display: flex; flex-direction: column; gap: 32px; }
-    .ed-step { display: flex; flex-direction: column; gap: 48px; padding: 50px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .ed-step { display: flex; flex-direction: column; gap: 48px; padding: 50px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
 
     /* Step mini-header + sub-label */
     .ed-step-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
@@ -127,8 +127,8 @@
 
     /* ── Testing — Spine grid (findings ↔ principles) ── */
     .ck-spine-grid { display: flex; flex-direction: column; }
-    .ck-spine-row { display: grid; grid-template-columns: 1fr 24px 1fr; padding: 24px 0; border-top: 0.5px solid rgba(0,0,0,0.08); align-items: start; }
-    .ck-spine-row:last-child { border-bottom: 0.5px solid rgba(0,0,0,0.08); }
+    .ck-spine-row { display: grid; grid-template-columns: 1fr 24px 1fr; padding: 24px 0; border-top: 0.5px solid rgba(0, 0, 0, 0.12); align-items: start; }
+    .ck-spine-row:last-child { border-bottom: 0.5px solid rgba(0, 0, 0, 0.12); }
     .ck-spine-center { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
     .ck-spine-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cooking); flex-shrink: 0; }
     .ck-spine-line { width: 1px; flex: 1; min-height: 60px; background: rgba(0,0,0,0.12); margin-top: 4px; }
@@ -140,7 +140,7 @@
     .ck-finding-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
     .ck-finding-title--default { color: var(--ink); }
     .ck-finding-body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); }
-    .ck-finding-quote { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; font-style: italic; color: #585D74; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-finding-quote { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; font-style: italic; color: #6F6F6F; padding-top: 10px; border-top: 0.5px solid rgba(0, 0, 0, 0.12); }
 
     .ck-principle-card { background: var(--card-bg); border-top: 1px solid var(--card-border); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
     .ck-principle-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
@@ -157,7 +157,7 @@
     .ck-frame-title { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--ink); }
     .ck-frame-card--winner .ck-frame-title { color: var(--cooking); }
     .ck-frame-tagline { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); }
-    .ck-frame-tags { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-frame-tags { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid rgba(0, 0, 0, 0.12); }
     .ck-frame-tag { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; display: inline-block; align-self: flex-start; }
     .ck-frame-tag--on { background: var(--pill-bg); color: var(--pill-txt); }
     .ck-frame-tag--off { border: 0.5px solid var(--muted); color: var(--muted); opacity: 0.45; text-decoration: line-through; }
@@ -168,8 +168,8 @@
     /* ── Testing — Why environment left-border block ── */
     .ck-why-block { border-left: 3px solid var(--cooking); padding-left: 13px; display: flex; flex-direction: column; }
     .ck-why-label { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-    .ck-why-row { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 0.5px solid rgba(0,0,0,0.08); color: var(--ink); }
-    .ck-why-row:last-child { border-bottom: 0.5px solid rgba(0,0,0,0.08); }
+    .ck-why-row { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 0.5px solid rgba(0, 0, 0, 0.12); color: var(--ink); }
+    .ck-why-row:last-child { border-bottom: 0.5px solid rgba(0, 0, 0, 0.12); }
     .ck-why-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--cooking); flex-shrink: 0; margin-top: 7px; }
 
     /* ── Design Implications ── */
@@ -266,7 +266,7 @@
       .ck-stat-num { font-family: var(--font-heading); font-size: var(--text-stat-xl-size); line-height: var(--text-stat-xl-lh); font-weight: 700; letter-spacing: -0.03em; }
       .ck-stat-item--bordered {
         border-left: none;
-        border-top: 1px solid rgba(193,98,47,0.2);
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
       }
 
       /* Band internal padding — was 150px, far too much on mobile */
@@ -316,12 +316,12 @@
       }
     }
     .ck-hmw-card__body { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--ink); flex: 1; }
-    .ck-hmw-card__attr { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); padding-top: 8px; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-hmw-card__attr { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted); padding-top: 8px; border-top: 0.5px solid rgba(0, 0, 0, 0.12); }
     .ck-themes { display: flex; flex-direction: column; gap: 32px; }
     .ck-theme { border-left: 3px solid var(--cooking); padding-left: 13px; display: flex; flex-direction: column; gap: 12px; }
     .ck-theme__label { font-family: var(--font-body); font-size: var(--text-body-size); line-height: var(--text-body-lh); font-weight: var(--font-weight-strong); letter-spacing: 0; color: var(--cooking); }
     .ck-theme__items { display: flex; flex-direction: column; }
-    .ck-theme__item { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); padding: 8px 0; border-top: 0.5px solid rgba(0,0,0,0.07); }
+    .ck-theme__item { font-family: var(--font-body); font-size: var(--text-small-size); line-height: var(--text-small-lh); font-weight: 500; letter-spacing: 0; color: var(--muted-2); padding: 8px 0; border-top: 0.5px solid rgba(0, 0, 0, 0.12); }
     .ck-theme__item:first-child { border-top: none; padding-top: 0; }
 
     /* ── Background photo collage ── */
@@ -346,7 +346,7 @@
     /* ── Problem band — content stack ── */
 
 /* ── Shared band — full-bleed tinted section (reuse this class on any future band) ── */
-    .ck-band { background: #f7f4ed; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; padding: 150px 40px; }
+    .ck-band { background: #F7F4EF; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; width: 100vw; padding: 150px 40px; }
 
     /* ── Stats band ── */
     .ck-stats-band { margin-bottom: 160px; }
@@ -725,7 +725,7 @@
 
     <!-- Solution -->
     <section class="synthesis" id="solution" style="margin-bottom: 200px;" aria-labelledby="solution-heading">
-      <div class="ck-band" style="background: #f7f4ed;">
+      <div class="ck-band" style="background: #F7F4EF;">
         <div style="max-width: 710px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
 
           <div class="synthesis__header">

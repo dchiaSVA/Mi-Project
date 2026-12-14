@@ -7,7 +7,7 @@
   --orange: #DC2800;
   --amber: #BA7517;
   --muted: #6F6F6F;
-  --muted-2: #666666;
+  --muted-2: #6F6F6F;
 
   /* Pills */
   --pill-bg: #E6F1FB;
@@ -24,7 +24,7 @@
 
   /* Card */
   --card-bg: #F7F4EF;
-  --card-border: rgba(0,0,0,0.13);
+  --card-border: rgba(0, 0, 0, 0.12);
 
   /* Type — mirrors the Figma "Type" variables (Portfolio V2 style guide).
      Base 18px x 1.25 (major third), 14px floor. rem so text follows the
