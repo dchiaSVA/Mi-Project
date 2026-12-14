@@ -43,13 +43,18 @@
   var panel = menu.querySelector('.work-menu__panel');
 
   // Left-aligned under "Work" when it fits; otherwise slide left so it stays on screen.
+  // Measures the panel's resting layout box (offsetLeft/offsetWidth), not getBoundingClientRect,
+  // which includes the open/close animation's scale and slide and made the panel jump around.
   function fitPanel() {
     panel.style.left = '';
-    var r = panel.getBoundingClientRect();
+    var parent = panel.offsetParent;
+    if (!parent) return;
+    var left = parent.getBoundingClientRect().left + panel.offsetLeft;
+    var right = left + panel.offsetWidth;
     var limit = document.documentElement.clientWidth - 16;
-    if (r.right > limit) {
-      var start = parseFloat(getComputedStyle(panel).left) || 0;
-      panel.style.left = Math.max(start - (r.right - limit), -r.left + 16 + start) + 'px';
+    if (right > limit) {
+      var start = panel.offsetLeft;
+      panel.style.left = Math.max(start - (right - limit), -left + 16 + start) + 'px';
     }
   }
 

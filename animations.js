@@ -6,7 +6,7 @@
  *
  * What gets animated and why:
  *   Hero           — opening sequence, sets the tone
- *   Hero image     — first visual anchor
+ *   Hero image     — first visual anchor, its own rise-and-grow entrance
  *   Overview       — the brief, lands as one unit
  *   Pull quote     — editorial statement, deserves placement
  *   Problem band   — the tension, should feel like it arrives
@@ -146,6 +146,26 @@
     );
   }
 
+  // Hero image / mockups — their own entrance: rises from below while growing
+  // from slightly smaller, fast at first, then a long slow settle (expo out).
+  // If the image is on screen at load it plays right after the title; otherwise
+  // it plays when scrolled into view.
+  function heroImage(el) {
+    if (!el) return;
+    var onScreen = el.getBoundingClientRect().top < window.innerHeight;
+    gsap.fromTo(el,
+      { opacity: 0, y: 70, scale: 0.92 },
+      {
+        opacity: 1, y: 0, scale: 1,
+        duration: 1.8,
+        ease: 'expo.out',
+        delay: onScreen ? 0.7 : 0,
+        clearProps: 'transform',
+        scrollTrigger: onScreen ? null : { trigger: el, start: 'top 92%', once: true }
+      }
+    );
+  }
+
   // ── Hero — opening sequence on load ───────────────────────────────────────
   // Title → subtitle → meta as a staggered reveal after the page-entry fade.
   // Hero image fades in on scroll (it's usually below the fold).
@@ -155,7 +175,7 @@
     fadeUp(q('.hero__title'),    { noScroll: true, delay: 0.45 });
     fadeUp(q('.hero__subtitle'), { noScroll: true, delay: 0.60 });
     fadeUp(q('.hero__meta'),     { noScroll: true, delay: 0.75 });
-    fadeIn(q('.hero__image'));
+    heroImage(q('.hero__image'));
   }
 
   // ── Overview — lands as a single unit ────────────────────────────────────
@@ -205,10 +225,8 @@
   fadeUp(q('.synthesis__insight-2'));
 
   // ── Key outcome images — visual anchors ───────────────────────────────────
-  // Hero image already handled above. Wireframes and outcomes get fade-in
-  // (opacity only — no transform on images per spec).
-
-  fadeIn(q('.hero__image'));
+  // Hero image already handled above (its own rise-and-grow entrance).
+  // Wireframes and outcomes get a plain fade-in.
 
   qa('.ed-ideation__image, .ed-ideation__image--tall').forEach(fadeIn);
 

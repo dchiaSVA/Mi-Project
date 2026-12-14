@@ -59,6 +59,12 @@
   color: var(--muted);
 }
 
+/* Visited links still turn green on hover / keyboard focus */
+.sidebar-nav a.is-visited:hover,
+.sidebar-nav a.is-visited:focus-visible {
+  color: var(--forest);
+}
+
 /* Over the dark problem band (class set by components/loader.js):
    cream text and dots so they stay readable (4.7:1 on Cooking orange, 6:1 on GreenThumb green) */
 .sidebar-nav a.on-band,
@@ -230,11 +236,11 @@
 }
 
 .overview__col-heading {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-size: var(--text-h4-size);
   line-height: var(--text-h4-lh);
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   color: var(--forest);
   flex: 0.5 0 0;
   min-width: 0;

@@ -46,6 +46,18 @@
   text-decoration: none;
 }
 
+/* Hide on scroll down, show on scroll up (toggled by components/loader.js).
+   !important: the home page's drop-in entrance writes an inline transition. */
+.site-header.nav-autohide {
+  transition: translate 280ms cubic-bezier(0.2, 0, 0, 1) !important;
+}
+.site-header.is-hidden {
+  translate: 0 -100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header.nav-autohide { transition: none !important; }
+}
+
 /* ── Hero ── */
 
 .hero {
@@ -328,14 +340,43 @@
 
 /* ── Cards ── */
 
-/* Hover uses `translate` (not `transform`) so it doesn't fight the GSAP
-   entrance. GSAP also writes an inline `translate: none`, hence !important. */
+/* Hover uses `translate`/`scale` (not `transform`) so it doesn't fight the GSAP
+   entrance. GSAP also writes inline `translate: none`, hence !important.
+   Motion is a spring: it gets to the target fast, overshoots a little, and
+   settles with a small bounce instead of stopping dead. */
 .card.card {
-  transition: translate 250ms ease-out;
+  --spring-lift: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --spring-settle: cubic-bezier(0.3, 1.2, 0.5, 1);
+  /* Resting: shadow layers exist but are invisible, so they can animate in */
+  box-shadow: 0 1px 2px -1px rgba(26, 26, 24, 0), 0 12px 20px -14px rgba(26, 26, 24, 0), 0 0 28px 0 rgba(232, 150, 70, 0);
+  /* Leaving: softer spring back down, long smooth settle */
+  transition: translate 900ms var(--spring-settle),
+              scale 900ms var(--spring-settle),
+              box-shadow 400ms ease-out;
 }
 .card.card:hover,
 .card.card:has(> a:focus-visible) {
-  translate: 0 -6px !important;
+  translate: 0 -8px !important;
+  /* last layer = slight warm glow */
+  box-shadow: 0 1px 2px -1px rgba(26, 26, 24, 0.05), 0 12px 20px -14px rgba(26, 26, 24, 0.09), 0 0 28px 0 rgba(232, 150, 70, 0.16);
+  /* Entering: snappy first jump (peaks ~0.2s), then slow floaty bounces that fade out like hovering */
+  transition: translate 2000ms var(--spring-lift),
+              scale 2000ms var(--spring-lift),
+              box-shadow 400ms ease-out;
+}
+/* Click: card presses down into the page, then springs back up on release */
+.card.card:active {
+  translate: 0 -1px !important;
+  scale: 0.98 !important;
+  box-shadow: 0 1px 2px -1px rgba(26, 26, 24, 0.06), 0 6px 10px -8px rgba(26, 26, 24, 0.07), 0 0 20px 0 rgba(232, 150, 70, 0.12);
+  transition: translate 110ms ease-out, scale 110ms ease-out, box-shadow 110ms ease-out;
+}
+/* Real spring curves where the browser supports linear() easing */
+@supports (transition-timing-function: linear(0, 1)) {
+  .card.card {
+    --spring-lift: linear(0, 0.08, 0.238, 0.431, 0.635, 0.831, 1.008, 1.157, 1.275, 1.358, 1.409, 1.429, 1.421, 1.392, 1.345, 1.285, 1.219, 1.149, 1.08, 1.015, 0.958, 0.909, 0.87, 0.842, 0.824, 0.816, 0.818, 0.827, 0.843, 0.864, 0.888, 0.915, 0.942, 0.969, 0.994, 1.017, 1.036, 1.053, 1.065, 1.073, 1.078, 1.079, 1.077, 1.072, 1.065, 1.056, 1.046, 1.035, 1.024, 1.013, 1.003, 0.994, 0.986, 0.979, 0.973, 0.97, 0.967, 0.966, 0.966, 0.968, 0.97, 0.973, 0.977, 0.982, 0.986, 0.991, 0.995, 0.999, 1.003, 1.006, 1.009, 1.011, 1.013, 1.014, 1.015, 1.014, 1.014, 1.013, 1.012, 1.01, 1.009, 1.007, 1.005, 1.003, 1.001, 1.0, 0.998, 0.997, 0.996, 0.995, 0.994, 0.994, 0.994, 0.994, 0.994, 0.994, 0.995, 0.996, 0.996, 0.997, 1);
+    --spring-settle: linear(0, 0.03, 0.11, 0.225, 0.361, 0.506, 0.65, 0.785, 0.904, 1.005, 1.084, 1.143, 1.181, 1.201, 1.205, 1.197, 1.178, 1.154, 1.125, 1.095, 1.066, 1.039, 1.015, 0.995, 0.98, 0.969, 0.962, 0.958, 0.958, 0.96, 0.964, 0.97, 0.976, 0.982, 0.988, 0.993, 0.998, 1.002, 1.005, 1.007, 1.008, 1.009, 1.009, 1.008, 1.007, 1.006, 1.005, 1.004, 1.002, 1.001, 1.0, 1.0, 0.999, 0.999, 0.998, 0.998, 0.998, 0.998, 0.999, 0.999, 1);
+  }
 }
 /* Keyboard ring for cards. The card clips its contents and #featured-work
    hides overflow (cards sit flush with its sides), so an outside ring gets
@@ -358,18 +399,21 @@
 }
 .card .card-image img,
 .card .card-image--side img {
-  transition: transform 250ms ease-out;
+  transition: transform 900ms var(--spring-settle);
 }
+/* Image zooms slower than the lift, so it keeps drifting after the card settles */
 .card:hover .card-image img,
 .card:hover .card-image--side img,
 .card:has(> a:focus-visible) .card-image img,
 .card:has(> a:focus-visible) .card-image--side img {
   transform: scale(1.03);
+  transition: transform 2000ms var(--spring-lift);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card.card:hover,
-  .card.card:has(> a:focus-visible) { translate: none !important; }
+  .card.card:has(> a:focus-visible),
+  .card.card:active { translate: none !important; scale: none !important; transition: box-shadow 160ms ease-out; }
   .card:hover .card-image img,
   .card:hover .card-image--side img,
   .card:has(> a:focus-visible) .card-image img,
@@ -428,7 +472,7 @@
   cursor: pointer;
   transition: color 150ms ease;
 }
-.work-menu__toggle svg { transition: transform 200ms ease; }
+.work-menu__toggle svg { transition: transform 600ms var(--spring-smooth); }
 .work-menu__toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
 
 .work-menu:hover .work-menu__toggle,
@@ -453,8 +497,11 @@
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  translate: 0 -4px;
-  transition: opacity 150ms ease-out, translate 150ms ease-out, visibility 0s linear 150ms;
+  translate: 0 -10px;
+  scale: 0.96;
+  transform-origin: top left;
+  /* Closing: quick and quiet */
+  transition: opacity 160ms ease-in, translate 180ms ease-in, scale 180ms ease-in, visibility 0s linear 180ms;
 }
 /* Hover bridge across the gap between "Work" and the panel */
 .work-menu__panel::before {
@@ -469,7 +516,12 @@
   opacity: 1;
   visibility: visible;
   translate: 0 0;
-  transition: opacity 150ms ease-out, translate 150ms ease-out, visibility 0s;
+  scale: 1;
+  /* Opening: moves in quickly, then slows way down and eases into place (no bounce) */
+  transition: opacity 260ms ease-out,
+              translate 900ms cubic-bezier(0.16, 1, 0.3, 1),
+              scale 900ms cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0s;
 }
 
 .site-header__links .work-menu__item {
@@ -502,6 +554,75 @@
   .work-menu__panel,
   .work-menu.is-open .work-menu__panel,
   .work-menu__toggle svg { transition: none; }
+  .work-menu__panel { translate: none; scale: none; }
+}
+
+/* ── Press (click) feedback ──
+   Every clickable thing squishes a little while pressed, then springs back on release.
+   Uses `scale` (not `transform`) so it never fights other transforms (GSAP entrances,
+   the scroll-top lift, the chevron rotate). !important because GSAP writes inline `scale: none`.
+   Each rule keeps that element's existing hover transitions in the same list. */
+.site-header__logo.site-header__logo {
+  transition: opacity 150ms ease, scale 700ms var(--spring-press);
+}
+.site-header__logo:active { scale: 0.94 !important; transition: opacity 150ms ease, scale 80ms ease-out; }
+
+.site-header__links > a,
+.site-header__links .work-menu__link,
+.work-menu__toggle.work-menu__toggle,
+.hero__back.hero__back,
+nav.sidebar-nav > a {
+  transition: color 150ms ease, scale 700ms var(--spring-press);
+}
+.site-header__links > a:active,
+.site-header__links .work-menu__link:active,
+.work-menu__toggle:active,
+.hero__back:active,
+nav.sidebar-nav > a:active {
+  scale: 0.92 !important;
+  transition: color 150ms ease, scale 80ms ease-out;
+}
+
+.site-header__links .work-menu__item.work-menu__item {
+  transition: color 150ms ease, background-color 150ms ease, scale 700ms var(--spring-press);
+}
+.site-header__links .work-menu__item.work-menu__item:active {
+  scale: 0.96 !important;
+  transition: color 150ms ease, background-color 150ms ease, scale 80ms ease-out;
+}
+
+.btn-resume.btn-resume {
+  transition: background-color 150ms ease, color 150ms ease, scale 700ms var(--spring-press);
+}
+.btn-resume.btn-resume:active {
+  scale: 0.93 !important;
+  transition: background-color 150ms ease, color 150ms ease, scale 80ms ease-out;
+}
+
+/* Wide accordion rows: a smaller squish so they don't look like they shrink */
+.exp-row-trigger.exp-row-trigger { transition: scale 700ms var(--spring-press); }
+.exp-row-trigger.exp-row-trigger:active { scale: 0.985 !important; transition: scale 80ms ease-out; }
+
+.scroll-top.scroll-top {
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(0.34, 1.9, 0.64, 1), scale 700ms var(--spring-press);
+}
+.scroll-top.scroll-top:active {
+  scale: 0.9 !important;
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(0.34, 1.9, 0.64, 1), scale 80ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__logo:active,
+  .site-header__links > a:active,
+  .site-header__links .work-menu__link:active,
+  .work-menu__toggle:active,
+  .hero__back:active,
+  nav.sidebar-nav > a:active,
+  .btn-resume.btn-resume:active,
+  .scroll-top.scroll-top:active,
+  .site-header__links .work-menu__item.work-menu__item:active,
+  .exp-row-trigger.exp-row-trigger:active { scale: none !important; }
+  .scroll-top.scroll-top { transition: opacity 300ms ease; }
 }
 
 @media (max-width: 809px) {
@@ -514,5 +635,6 @@
     right: 0;
     max-width: calc(100vw - 40px);
     white-space: normal;
+    transform-origin: top right;
   }
 }

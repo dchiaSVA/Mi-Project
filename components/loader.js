@@ -8,11 +8,18 @@
   script.onload = function () {
     document.documentElement.style.scrollBehavior = 'auto';
     var lenis = new Lenis({ lerp: 0.15 });
-    function raf(time) {
-      lenis.raf(time);
+    if (window.gsap) {
+      // Run Lenis on GSAP's clock so scroll-linked animations never lag behind the scroll
+      if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      var raf = function (time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
       requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
   };
   document.head.appendChild(script);
 })();
@@ -65,4 +72,36 @@
       .then(function (html) { footerEl.outerHTML = html; })
       .catch(function (err) { console.error('Footer load failed:', err); });
   }
+})();
+
+
+/* ── Top nav: hides while scrolling down, comes back on any scroll up ──
+   Stays put near the top of the page, while the Work menu is open, and
+   whenever keyboard focus is inside it. */
+
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var lastY = window.scrollY;
+  var ticking = false;
+
+  function show() { header.classList.remove('is-hidden'); }
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var delta = y - lastY;
+    if (Math.abs(delta) < 6) return;          // ignore tiny jitters
+    lastY = y;
+    header.classList.add('nav-autohide');      // from here on, our transition owns the header
+    var menuOpen = header.querySelector('.work-menu.is-open');
+    var hasFocus = header.contains(document.activeElement);
+    if (y < header.offsetHeight + 40 || delta < 0 || menuOpen || hasFocus) show();
+    else header.classList.add('is-hidden');
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  header.addEventListener('focusin', show);
 })();

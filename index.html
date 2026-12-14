@@ -384,6 +384,9 @@
       gap: 28px;
       width: 100%;
       overflow: hidden;
+      /* Where supported, clip with a margin so the card hover glow/shadow isn't cut off at the sides */
+      overflow: clip;
+      overflow-clip-margin: 32px;
     }
 
     .fw-section-header {
