@@ -1821,7 +1821,9 @@
         header.style.willChange = 'translate, opacity';
         header.style.opacity = '0';
         header.style.translate = '0 -12px';
-        var beat = new Promise(function (resolve) { setTimeout(resolve, 250); });
+        // Same beat as before: the nav arrives with the name (1.1s), after the star
+        // and the pitch line, not first
+        var beat = new Promise(function (resolve) { setTimeout(resolve, 1100); });
         var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
         var timeout = new Promise(function (resolve) { setTimeout(resolve, 3000); });
         Promise.race([Promise.all([beat, fontsReady]), timeout]).then(function () {
